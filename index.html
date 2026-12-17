@@ -1,0 +1,3127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Pribadi • Hermawan & turun.story</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            maroon: {
+              950: '#140508',
+              900: '#2d0b12',
+              800: '#4a121f',
+              700: '#6b192c',
+              600: '#8d223b',
+              500: '#b3304f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       LATAR BELAKANG MAROON GLASSMORPHISM UTAMA
+    ===================================================================== */
+    html, body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(179, 48, 79, 0.28), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(107, 25, 44, 0.36), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(45, 11, 18, 0.9), #140508 100%);
+      background-color: #140508;
+      background-attachment: fixed;
+      color: #fff1f2;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(38, 10, 17, 0.58);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 210, 222, 0.16);
+      box-shadow: 0 10px 32px rgba(10, 2, 4, 0.45), inset 0 1px 0 rgba(255, 230, 236, 0.1);
+    }
+
+    .glass-input {
+      background: rgba(18, 5, 9, 0.58);
+      border: 1px solid rgba(255, 220, 230, 0.2);
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .glass-input::placeholder {
+      color: rgba(255, 210, 222, 0.42);
+    }
+    .glass-input:focus {
+      border-color: rgba(244, 114, 145, 0.7);
+      box-shadow: 0 0 0 2px rgba(244, 114, 145, 0.18);
+    }
+
+    .btn-maroon {
+      background: linear-gradient(135deg, #8d223b 0%, #5c1425 100%);
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      box-shadow: 0 6px 18px rgba(107, 25, 44, 0.4);
+      transition: all 0.2s ease;
+    }
+    .btn-maroon:hover {
+      background: linear-gradient(135deg, #a82947 0%, #731a2f 100%);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       TEMA GLASSMORPHISM PER MODUL
+    ===================================================================== */
+    /* 1. KALENDER - BIRU */
+    .glass-card-blue {
+      background: rgba(12, 34, 68, 0.52);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      box-shadow: 0 10px 32px rgba(2, 18, 46, 0.42), inset 0 1px 0 rgba(186, 230, 253, 0.12);
+    }
+    .glass-card-interactive-blue {
+      background: rgba(14, 42, 84, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: 0 8px 28px rgba(2, 18, 46, 0.36), inset 0 1px 0 rgba(186, 230, 253, 0.14);
+      transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-interactive-blue:hover {
+      background: rgba(20, 60, 118, 0.68);
+      border-color: rgba(125, 211, 252, 0.58);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(14, 116, 144, 0.32), inset 0 1px 0 rgba(224, 242, 254, 0.22);
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
+      transition: all 0.2s ease;
+    }
+    .btn-blue:hover {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      transform: translateY(-1px);
+    }
+
+    /* 2. KEUANGAN - KUNING */
+    .glass-card-yellow {
+      background: rgba(66, 46, 8, 0.52);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(253, 224, 71, 0.24);
+      box-shadow: 0 10px 32px rgba(36, 24, 2, 0.42), inset 0 1px 0 rgba(254, 240, 138, 0.12);
+    }
+    .glass-card-interactive-yellow {
+      background: rgba(78, 54, 10, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(253, 224, 71, 0.28);
+      box-shadow: 0 8px 28px rgba(36, 24, 2, 0.36), inset 0 1px 0 rgba(254, 240, 138, 0.14);
+      transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-interactive-yellow:hover {
+      background: rgba(110, 76, 12, 0.68);
+      border-color: rgba(253, 224, 71, 0.58);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(180, 130, 12, 0.28), inset 0 1px 0 rgba(254, 249, 195, 0.22);
+    }
+    .btn-yellow {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      border: 1px solid rgba(253, 224, 71, 0.42);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.38);
+      transition: all 0.2s ease;
+    }
+    .btn-yellow:hover {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      transform: translateY(-1px);
+    }
+
+    /* 3. TO-DO LIST - HIJAU */
+    .glass-card-green {
+      background: rgba(8, 50, 34, 0.52);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(110, 231, 183, 0.24);
+      box-shadow: 0 10px 32px rgba(2, 28, 18, 0.42), inset 0 1px 0 rgba(167, 243, 208, 0.12);
+    }
+    .glass-card-interactive-green {
+      background: rgba(10, 62, 42, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      box-shadow: 0 8px 28px rgba(2, 28, 18, 0.36), inset 0 1px 0 rgba(167, 243, 208, 0.14);
+      transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-interactive-green:hover {
+      background: rgba(14, 88, 60, 0.68);
+      border-color: rgba(110, 231, 183, 0.58);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(209, 250, 229, 0.22);
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      border: 1px solid rgba(110, 231, 183, 0.4);
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.38);
+      transition: all 0.2s ease;
+    }
+    .btn-green:hover {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      transform: translateY(-1px);
+    }
+
+    /* 4. CATATAN / DIARY - UNGU */
+    .glass-card-purple {
+      background: rgba(44, 18, 68, 0.52);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(216, 180, 254, 0.24);
+      box-shadow: 0 10px 32px rgba(22, 6, 38, 0.42), inset 0 1px 0 rgba(233, 213, 255, 0.12);
+    }
+    .glass-card-interactive-purple {
+      background: rgba(54, 22, 84, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(216, 180, 254, 0.28);
+      box-shadow: 0 8px 28px rgba(22, 6, 38, 0.36), inset 0 1px 0 rgba(233, 213, 255, 0.14);
+      transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-interactive-purple:hover {
+      background: rgba(78, 30, 120, 0.68);
+      border-color: rgba(216, 180, 254, 0.58);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(147, 51, 234, 0.32), inset 0 1px 0 rgba(243, 232, 255, 0.22);
+    }
+    .btn-purple {
+      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+      border: 1px solid rgba(216, 180, 254, 0.4);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.38);
+      transition: all 0.2s ease;
+    }
+    .btn-purple:hover {
+      background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+      transform: translateY(-1px);
+    }
+
+    /* 5. turun.story - ABU-ABU / SLATE */
+    .glass-card-slate {
+      background: rgba(30, 36, 46, 0.58);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(203, 213, 225, 0.22);
+      box-shadow: 0 10px 32px rgba(8, 10, 15, 0.48), inset 0 1px 0 rgba(241, 245, 249, 0.1);
+    }
+    .glass-card-interactive-slate {
+      background: rgba(34, 41, 52, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(203, 213, 225, 0.25);
+      box-shadow: 0 8px 28px rgba(8, 10, 15, 0.42), inset 0 1px 0 rgba(241, 245, 249, 0.12);
+      transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-interactive-slate:hover {
+      background: rgba(51, 60, 74, 0.74);
+      border-color: rgba(226, 232, 240, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .btn-slate {
+      background: linear-gradient(135deg, #475569 0%, #334155 100%);
+      border: 1px solid rgba(203, 213, 225, 0.35);
+      box-shadow: 0 6px 18px rgba(30, 41, 59, 0.45);
+      transition: all 0.2s ease;
+    }
+    .btn-slate:hover {
+      background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+      transform: translateY(-1px);
+    }
+
+    /* 6. TRIP KARIMUN JAWA - TEAL / CYAN OCEAN */
+    .glass-card-teal {
+      background: rgba(8, 52, 62, 0.54);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(94, 234, 212, 0.24);
+      box-shadow: 0 10px 32px rgba(2, 28, 34, 0.46), inset 0 1px 0 rgba(153, 246, 228, 0.12);
+    }
+    .glass-card-interactive-teal {
+      background: rgba(10, 62, 74, 0.58);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(94, 234, 212, 0.28);
+      box-shadow: 0 8px 28px rgba(2, 28, 34, 0.42), inset 0 1px 0 rgba(153, 246, 228, 0.14);
+      transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-interactive-teal:hover {
+      background: rgba(14, 86, 102, 0.7);
+      border-color: rgba(94, 234, 212, 0.58);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(13, 148, 136, 0.34), inset 0 1px 0 rgba(204, 251, 241, 0.22);
+    }
+    .btn-teal {
+      background: linear-gradient(135deg, #0d9488 0%, #0891b2 100%);
+      border: 1px solid rgba(94, 234, 212, 0.42);
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.4);
+      transition: all 0.2s ease;
+    }
+    .btn-teal:hover {
+      background: linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%);
+      transform: translateY(-1px);
+    }
+
+    /* Scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(20, 5, 8, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(179, 48, 79, 0.48);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(179, 48, 79, 0.75);
+    }
+
+    /* Animasi transisi halaman */
+    .view-panel {
+      animation: fadeSlideIn 0.24s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================================
+       GRID KALENDER 7 KOLOM BARIS-PER-BARIS (LURUS SEJAJAR)
+    ===================================================================== */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.25rem;
+      align-items: stretch;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .calendar-grid {
+        gap: 0.5rem;
+      }
+    }
+    .calendar-cell {
+      background: rgba(12, 34, 68, 0.5);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 0.6rem;
+      min-height: 68px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    @media (min-width: 640px) {
+      .calendar-cell {
+        border-radius: 0.9rem;
+        min-height: 92px;
+      }
+    }
+    .calendar-cell:hover {
+      border-color: rgba(125, 211, 252, 0.42);
+      background: rgba(20, 52, 102, 0.65);
+    }
+    .calendar-cell.is-today {
+      border-color: rgba(56, 189, 248, 0.95);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4), inset 0 0 18px rgba(37, 99, 235, 0.3);
+    }
+    .calendar-cell.is-empty {
+      background: rgba(8, 22, 46, 0.28);
+      border-color: rgba(125, 211, 252, 0.06);
+      min-height: 68px;
+    }
+    @media (min-width: 640px) {
+      .calendar-cell.is-empty {
+        min-height: 92px;
+      }
+    }
+
+    /* =====================================================================
+       SIDEBAR DRAWER / HAMBURGER MENU (MAROON GLASSMORPHISM)
+    ===================================================================== */
+    #sidebar-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    #sidebar-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #sidebar-drawer {
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(165deg, rgba(42, 10, 18, 0.96) 0%, rgba(22, 6, 11, 0.98) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-right: 1px solid rgba(255, 210, 222, 0.18);
+      box-shadow: 12px 0 40px rgba(0, 0, 0, 0.55);
+    }
+    #sidebar-drawer.is-open {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-maroon-600 selection:text-white">
+
+  <!-- Backdrop Overlay untuk Sidebar Drawer -->
+  <div
+    id="sidebar-backdrop"
+    onclick="closeSidebar()"
+    class="fixed inset-0 z-[60] bg-black/65 backdrop-blur-sm"
+  ></div>
+
+  <!-- Slide-in Drawer / Sidebar Menu -->
+  <aside
+    id="sidebar-drawer"
+    class="fixed top-0 left-0 z-[70] h-full w-[280px] sm:w-[300px] max-w-[85vw] flex flex-col p-4 sm:p-5 select-none"
+    aria-label="Menu Navigasi Samping"
+  >
+    <!-- Header Drawer -->
+    <div class="flex items-center justify-between pb-4 mb-3 border-b border-white/10">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-maroon-500 to-maroon-800 border border-rose-300/30 flex items-center justify-center text-white shrink-0 shadow-md">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </div>
+        <div class="min-w-0">
+          <h2 class="text-sm font-bold text-white truncate">Ruang Pribadi</h2>
+          <p class="text-[10px] text-rose-200/65 truncate">Hermawan &amp; turun.story</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="closeSidebar()"
+        class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer shrink-0"
+        title="Tutup menu"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Daftar Navigasi Cepat -->
+    <nav id="sidebar-nav-list" class="flex-1 overflow-y-auto space-y-1.5 pr-1">
+      <!-- Dashboard -->
+      <button
+        type="button"
+        data-nav="dashboard"
+        onclick="navigateFromSidebar('dashboard')"
+        class="sidebar-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm font-medium text-rose-100/85 hover:bg-white/10 transition cursor-pointer"
+      >
+        <span class="w-8 h-8 rounded-xl bg-rose-500/20 border border-rose-300/25 flex items-center justify-center text-rose-200 shrink-0">
+          <i data-lucide="home" class="w-4 h-4"></i>
+        </span>
+        <span class="truncate">Dashboard (Home)</span>
+      </button>
+
+      <!-- Kalender (Biru) -->
+      <button
+        type="button"
+        data-nav="calendar"
+        onclick="navigateFromSidebar('calendar')"
+        class="sidebar-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm font-medium text-sky-100/85 hover:bg-sky-500/15 transition cursor-pointer"
+      >
+        <span class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-300/30 flex items-center justify-center text-sky-200 shrink-0">
+          <i data-lucide="calendar-days" class="w-4 h-4"></i>
+        </span>
+        <span class="truncate">Kalender</span>
+      </button>
+
+      <!-- Keuangan / Dompet Hermawan (Kuning) -->
+      <button
+        type="button"
+        data-nav="finance"
+        onclick="navigateFromSidebar('finance')"
+        class="sidebar-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm font-medium text-amber-100/85 hover:bg-amber-500/15 transition cursor-pointer"
+      >
+        <span class="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-300/30 flex items-center justify-center text-amber-200 shrink-0">
+          <i data-lucide="wallet" class="w-4 h-4"></i>
+        </span>
+        <span class="truncate">Keuangan</span>
+      </button>
+
+      <!-- To-Do List (Hijau) -->
+      <button
+        type="button"
+        data-nav="todo"
+        onclick="navigateFromSidebar('todo')"
+        class="sidebar-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm font-medium text-emerald-100/85 hover:bg-emerald-500/15 transition cursor-pointer"
+      >
+        <span class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-300/30 flex items-center justify-center text-emerald-200 shrink-0">
+          <i data-lucide="list-checks" class="w-4 h-4"></i>
+        </span>
+        <span class="truncate">To-Do List</span>
+      </button>
+
+      <!-- Catatan / Diary (Ungu) -->
+      <button
+        type="button"
+        data-nav="diary"
+        onclick="navigateFromSidebar('diary')"
+        class="sidebar-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm font-medium text-purple-100/85 hover:bg-purple-500/15 transition cursor-pointer"
+      >
+        <span class="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-300/30 flex items-center justify-center text-purple-200 shrink-0">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+        </span>
+        <span class="truncate">Catatan / Diary</span>
+      </button>
+
+      <div class="my-2 border-t border-white/10"></div>
+
+      <!-- turun.story (Abu-abu / Slate) -->
+      <button
+        type="button"
+        data-nav="turun"
+        onclick="navigateFromSidebar('turun')"
+        class="sidebar-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm font-medium text-slate-100/85 hover:bg-slate-500/20 transition cursor-pointer"
+      >
+        <span class="w-8 h-8 rounded-xl bg-slate-500/25 border border-slate-300/30 flex items-center justify-center text-slate-200 shrink-0">
+          <i data-lucide="aperture" class="w-4 h-4"></i>
+        </span>
+        <span class="truncate">turun.story</span>
+      </button>
+
+      <!-- Trip Karimun Jawa (Teal / Cyan) -->
+      <button
+        type="button"
+        data-nav="karimun"
+        onclick="navigateFromSidebar('karimun')"
+        class="sidebar-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm font-medium text-teal-100/85 hover:bg-teal-500/20 transition cursor-pointer"
+      >
+        <span class="w-8 h-8 rounded-xl bg-teal-500/20 border border-teal-300/30 flex items-center justify-center text-teal-200 shrink-0">
+          <i data-lucide="waves" class="w-4 h-4"></i>
+        </span>
+        <span class="truncate">Trip Karimun Jawa</span>
+      </button>
+    </nav>
+
+    <!-- Footer Drawer -->
+    <div class="pt-3 mt-3 border-t border-white/10 text-center">
+      <p class="text-[10px] text-rose-200/45">Swipe ke kiri untuk menutup menu</p>
+    </div>
+  </aside>
+
+  <!-- Container Utama -->
+  <div class="w-full max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 pb-16">
+
+    <!-- Topbar Global dengan Tombol Hamburger Menu -->
+    <header class="glass-card rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3 mb-4 flex items-center justify-between gap-3 sticky top-3 z-40">
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          type="button"
+          onclick="openSidebar()"
+          class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition cursor-pointer shrink-0 active:scale-95"
+          aria-label="Buka Menu Navigasi"
+          title="Buka Menu"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="min-w-0">
+          <p id="topbar-page-title" class="text-sm sm:text-base font-bold text-white truncate">Dashboard</p>
+          <p class="text-[10px] sm:text-[11px] text-rose-200/65 truncate">Ruang Pribadi • Hermawan &amp; turun.story</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="navigate('dashboard')"
+        class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] sm:text-xs font-medium text-rose-100 flex items-center gap-1.5 transition cursor-pointer shrink-0"
+      >
+        <i data-lucide="home" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">Home</span>
+      </button>
+    </header>
+
+    <!-- =====================================================================
+         1. HALAMAN UTAMA (DASHBOARD)
+    ====================================================================== -->
+    <main id="view-dashboard" class="view-panel space-y-5">
+
+      <!-- Foto Sampul (Cover Photo) dengan Edit & Crop -->
+      <section class="glass-card rounded-3xl overflow-hidden relative">
+        <div id="cover-viewport" class="relative w-full h-52 sm:h-64 md:h-72 overflow-hidden bg-maroon-950 select-none">
+          <img
+            id="cover-image"
+            src=""
+            alt="Foto Sampul Pribadi"
+            class="w-full h-full object-cover pointer-events-none origin-center transition-transform duration-150"
+            draggable="false"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#140508]/92 via-[#140508]/35 to-transparent pointer-events-none"></div>
+
+          <!-- Sapaan di Atas Foto Sampul -->
+          <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2 pointer-events-none">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 backdrop-blur-md border border-amber-200/25 text-amber-100 mb-2">
+                <i data-lucide="sparkles" class="w-3 h-3 text-amber-300"></i>
+                Personal Workspace
+              </span>
+              <h1 class="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white drop-shadow">
+                Halo, Hermawan
+              </h1>
+              <p id="dashboard-date-label" class="text-xs sm:text-sm text-rose-100/80 mt-0.5"></p>
+            </div>
+          </div>
+
+          <!-- Tombol Edit Foto Sampul -->
+          <div class="absolute top-3 right-3 sm:top-4 sm:right-4 z-10">
+            <button
+              type="button"
+              onclick="openCoverEditor('main')"
+              class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1a060a]/80 hover:bg-maroon-800/95 text-rose-50 border border-white/20 backdrop-blur-md flex items-center gap-1.5 shadow-lg transition cursor-pointer"
+            >
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+              <span>Edit Sampul</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid Navigasi Utama -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+
+        <!-- Tombol Kalender (BIRU) -->
+        <button
+          type="button"
+          onclick="navigate('calendar')"
+          class="glass-card-interactive-blue rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between min-h-[132px] sm:min-h-[150px] cursor-pointer group"
+        >
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500/35 to-blue-900/70 border border-sky-300/35 flex items-center justify-center text-sky-200 group-hover:scale-105 transition-transform">
+            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-sm sm:text-base font-semibold text-white">Kalender</h2>
+            <p id="dash-cal-summary" class="text-[11px] sm:text-xs text-sky-200/80 mt-0.5 truncate">Agenda bulanan</p>
+          </div>
+        </button>
+
+        <!-- Tombol Keuangan / Dompet Hermawan (KUNING) -->
+        <button
+          type="button"
+          onclick="navigate('finance')"
+          class="glass-card-interactive-yellow rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between min-h-[132px] sm:min-h-[150px] cursor-pointer group"
+        >
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/35 to-yellow-900/70 border border-amber-300/35 flex items-center justify-center text-amber-200 group-hover:scale-105 transition-transform">
+            <i data-lucide="wallet" class="w-5 h-5"></i>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-sm sm:text-base font-semibold text-white">Keuangan</h2>
+            <p id="dash-fin-summary" class="text-[11px] sm:text-xs text-amber-200/80 mt-0.5 truncate">Dompet Hermawan</p>
+          </div>
+        </button>
+
+        <!-- Tombol To-Do List (HIJAU) -->
+        <button
+          type="button"
+          onclick="navigate('todo')"
+          class="glass-card-interactive-green rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between min-h-[132px] sm:min-h-[150px] cursor-pointer group"
+        >
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/35 to-green-900/70 border border-emerald-300/35 flex items-center justify-center text-emerald-200 group-hover:scale-105 transition-transform">
+            <i data-lucide="list-checks" class="w-5 h-5"></i>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-sm sm:text-base font-semibold text-white">To-Do List</h2>
+            <p id="dash-todo-summary" class="text-[11px] sm:text-xs text-emerald-200/80 mt-0.5 truncate">Daftar aktivitas</p>
+          </div>
+        </button>
+
+        <!-- Tombol Catatan / Diary (UNGU) -->
+        <button
+          type="button"
+          onclick="navigate('diary')"
+          class="glass-card-interactive-purple rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between min-h-[132px] sm:min-h-[150px] cursor-pointer group"
+        >
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500/35 to-violet-900/70 border border-purple-300/35 flex items-center justify-center text-purple-200 group-hover:scale-105 transition-transform">
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-sm sm:text-base font-semibold text-white">Catatan</h2>
+            <p id="dash-diary-summary" class="text-[11px] sm:text-xs text-purple-200/80 mt-0.5 truncate">Diary kehidupan</p>
+          </div>
+        </button>
+
+        <!-- Banner Besar turun.story (ABU-ABU / SLATE) -->
+        <div
+          onclick="navigate('turun')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('turun');}"
+          class="glass-card-interactive-slate rounded-3xl overflow-hidden col-span-2 sm:col-span-4 relative min-h-[178px] sm:min-h-[205px] flex flex-col justify-end cursor-pointer group"
+        >
+          <img
+            id="turun-card-photo"
+            src=""
+            alt="turun.story Vendor Fotografi"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/55 to-transparent"></div>
+
+          <button
+            type="button"
+            onclick="event.stopPropagation(); openCoverEditor('turun');"
+            class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 px-3 py-1.5 rounded-full text-[11px] font-medium bg-slate-900/85 hover:bg-slate-700 text-slate-100 border border-slate-300/25 backdrop-blur-md flex items-center gap-1.5 shadow transition cursor-pointer"
+          >
+            <i data-lucide="crop" class="w-3.5 h-3.5"></i>
+            <span>Edit &amp; Crop</span>
+          </button>
+
+          <div class="relative z-10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-slate-400/20 border border-slate-300/35 text-slate-100 mb-2">
+                <i data-lucide="aperture" class="w-3 h-3"></i>
+                Vendor Fotografi
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">turun.story</h2>
+              <p class="text-xs sm:text-sm text-slate-200/80 mt-0.5">Pembukuan pemasukan, pengeluaran &amp; saldo berjalan</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-3.5 py-2 rounded-2xl bg-slate-950/60 border border-slate-300/20 backdrop-blur-md text-right">
+                <span class="block text-[10px] text-slate-300/75 uppercase tracking-wide">Saldo Akhir</span>
+                <span id="dash-turun-balance" class="text-sm sm:text-base font-bold text-slate-100">Rp 0</span>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-slate-300/15 border border-slate-300/30 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner Besar Trip Karimun Jawa (TEAL / CYAN) -->
+        <div
+          onclick="navigate('karimun')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('karimun');}"
+          class="glass-card-interactive-teal rounded-3xl overflow-hidden col-span-2 sm:col-span-4 relative min-h-[178px] sm:min-h-[205px] flex flex-col justify-end cursor-pointer group"
+        >
+          <img
+            id="karimun-card-photo"
+            src=""
+            alt="Trip Karimun Jawa"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-cyan-950/95 via-teal-950/55 to-transparent"></div>
+
+          <button
+            type="button"
+            onclick="event.stopPropagation(); openCoverEditor('karimun');"
+            class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 px-3 py-1.5 rounded-full text-[11px] font-medium bg-cyan-950/85 hover:bg-teal-800 text-teal-100 border border-teal-300/25 backdrop-blur-md flex items-center gap-1.5 shadow transition cursor-pointer"
+          >
+            <i data-lucide="crop" class="w-3.5 h-3.5"></i>
+            <span>Edit &amp; Crop</span>
+          </button>
+
+          <div class="relative z-10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-teal-400/20 border border-teal-300/35 text-teal-100 mb-2">
+                <i data-lucide="waves" class="w-3 h-3"></i>
+                Kas Bersama • 7 Anggota
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Trip Karimun Jawa</h2>
+              <p class="text-xs sm:text-sm text-teal-100/80 mt-0.5">Pencatatan total pemasukan kas per anggota</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-3.5 py-2 rounded-2xl bg-cyan-950/65 border border-teal-300/25 backdrop-blur-md text-right">
+                <span class="block text-[10px] text-teal-200/80 uppercase tracking-wide">Total Kas Terkumpul</span>
+                <span id="dash-karimun-total" class="text-sm sm:text-base font-bold text-teal-100">Rp 0</span>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-teal-300/15 border border-teal-300/30 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <footer class="text-center pt-2">
+        <p class="text-[11px] text-rose-200/45">
+          Ruang Pribadi • Hermawan &amp; turun.story — Tersimpan otomatis di perangkat ini
+        </p>
+      </footer>
+    </main>
+
+    <!-- =====================================================================
+         2. MODUL KALENDER (TEMA BIRU • GRID 7 KOLOM LURUS SEJAJAR)
+    ====================================================================== -->
+    <section id="view-calendar" class="view-panel hidden space-y-4">
+      <div class="glass-card-blue rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="navigate('dashboard')"
+          class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-300/25 text-xs sm:text-sm font-medium text-white flex items-center gap-2 transition cursor-pointer"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Kembali ke Halaman Utama</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-cal-edit-toggle"
+          onclick="toggleCalendarEditMode()"
+          class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
+        >
+          <i data-lucide="square-pen" class="w-4 h-4"></i>
+          <span id="cal-edit-label">Mode Edit: Nonaktif</span>
+        </button>
+      </div>
+
+      <div class="glass-card-blue rounded-3xl p-3 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="cal-month-title" class="text-lg sm:text-2xl font-bold text-white tracking-tight"></h2>
+            <p class="text-xs text-sky-200/75 mt-0.5">
+              Semua jadwal tampil langsung per tanggal pada grid <strong>7 kolom lurus sejajar</strong> (Sen–Min).
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="changeCalendarMonth(-1)"
+              class="w-9 h-9 rounded-xl bg-sky-500/15 hover:bg-sky-500/30 border border-sky-300/25 flex items-center justify-center text-white cursor-pointer"
+              title="Bulan Sebelumnya"
+            >
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button
+              type="button"
+              onclick="goToTodayMonth()"
+              class="px-3 h-9 rounded-xl bg-sky-500/15 hover:bg-sky-500/30 border border-sky-300/25 text-xs font-medium text-white cursor-pointer"
+            >
+              Hari Ini
+            </button>
+            <button
+              type="button"
+              onclick="changeCalendarMonth(1)"
+              class="w-9 h-9 rounded-xl bg-sky-500/15 hover:bg-sky-500/30 border border-sky-300/25 flex items-center justify-center text-white cursor-pointer"
+              title="Bulan Berikutnya"
+            >
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center">
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sky-300/85 py-1">Sen</div>
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sky-300/85 py-1">Sel</div>
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sky-300/85 py-1">Rab</div>
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sky-300/85 py-1">Kam</div>
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sky-300/85 py-1">Jum</div>
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-blue-200/85 py-1">Sab</div>
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sky-200/90 py-1">Min</div>
+        </div>
+
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. MODUL KEUANGAN (DOMPET HERMAWAN - TEMA KUNING)
+    ====================================================================== -->
+    <section id="view-finance" class="view-panel hidden space-y-4">
+      <div class="glass-card-yellow rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="navigate('dashboard')"
+          class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-300/25 text-xs sm:text-sm font-medium text-white flex items-center gap-2 transition cursor-pointer"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Kembali ke Halaman Utama</span>
+        </button>
+        <div class="text-right">
+          <h2 class="text-sm sm:text-base font-bold text-amber-100">Dompet Hermawan</h2>
+          <p class="text-[11px] text-amber-200/75">Keuangan Pribadi</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div class="glass-card-yellow rounded-2xl p-4 sm:p-5">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-medium text-amber-200/80 flex items-center gap-1.5">
+                <i data-lucide="landmark" class="w-3.5 h-3.5 text-amber-300"></i>
+                Saldo Bank
+              </span>
+              <p id="fin-bank-display" class="text-xl sm:text-2xl font-bold text-white mt-2">Rp 0</p>
+            </div>
+            <button
+              type="button"
+              onclick="openBalanceEditor('bank')"
+              class="px-2.5 py-1 rounded-lg text-[11px] bg-amber-500/15 hover:bg-amber-500/30 border border-amber-300/25 text-amber-100 flex items-center gap-1 cursor-pointer"
+            >
+              <i data-lucide="pencil" class="w-3 h-3"></i>
+              <span>Atur</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card-yellow rounded-2xl p-4 sm:p-5">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-medium text-amber-200/80 flex items-center gap-1.5">
+                <i data-lucide="banknote" class="w-3.5 h-3.5 text-yellow-300"></i>
+                Saldo Cash
+              </span>
+              <p id="fin-cash-display" class="text-xl sm:text-2xl font-bold text-white mt-2">Rp 0</p>
+            </div>
+            <button
+              type="button"
+              onclick="openBalanceEditor('cash')"
+              class="px-2.5 py-1 rounded-lg text-[11px] bg-amber-500/15 hover:bg-amber-500/30 border border-amber-300/25 text-amber-100 flex items-center gap-1 cursor-pointer"
+            >
+              <i data-lucide="pencil" class="w-3 h-3"></i>
+              <span>Atur</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card-yellow rounded-2xl p-4 sm:p-5">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-medium text-amber-200/80 flex items-center gap-1.5">
+                <i data-lucide="trending-down" class="w-3.5 h-3.5 text-orange-300"></i>
+                Total Pengeluaran
+              </span>
+              <p id="fin-expense-display" class="text-xl sm:text-2xl font-bold text-amber-300 mt-2">Rp 0</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg text-[10px] bg-amber-500/20 text-amber-200 border border-amber-400/25">
+              Otomatis
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <form onsubmit="handleAddFinanceTx(event)" class="glass-card-yellow rounded-3xl p-4 sm:p-5 lg:col-span-2 space-y-3.5 h-fit">
+          <h3 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-amber-300"></i>
+            Catat Transaksi
+          </h3>
+
+          <div>
+            <label class="block text-xs text-amber-200/85 mb-1">Catatan</label>
+            <input
+              id="fin-note"
+              type="text"
+              required
+              placeholder="Contoh: Beli kopi, Gaji freelance..."
+              class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs text-amber-200/85 mb-1">Nominal (Rupiah)</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-amber-200/80">Rp</span>
+              <input
+                id="fin-amount"
+                type="text"
+                inputmode="numeric"
+                required
+                placeholder="12.000"
+                oninput="formatRupiahInput(this)"
+                class="glass-input w-full rounded-xl pl-10 pr-3.5 py-2.5 text-sm font-semibold"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs text-amber-200/85 mb-1">Pilihan</label>
+              <select id="fin-type" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm bg-slate-950">
+                <option value="in">Masuk (+)</option>
+                <option value="out" selected>Keluar (-)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-amber-200/85 mb-1">Sumber</label>
+              <select id="fin-account" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm bg-slate-950">
+                <option value="bank">Bank</option>
+                <option value="cash">Cash</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-yellow w-full py-2.5 rounded-xl text-sm font-semibold text-white cursor-pointer">
+            Simpan Transaksi
+          </button>
+        </form>
+
+        <div class="glass-card-yellow rounded-3xl p-4 sm:p-5 lg:col-span-3 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-semibold text-white">Riwayat Transaksi</h3>
+            <span id="fin-tx-count" class="text-[11px] text-amber-200/70">0 transaksi</span>
+          </div>
+          <div id="fin-tx-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. MODUL TO-DO LIST (TEMA HIJAU)
+    ====================================================================== -->
+    <section id="view-todo" class="view-panel hidden space-y-4">
+      <div class="glass-card-green rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="navigate('dashboard')"
+          class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-300/25 text-xs sm:text-sm font-medium text-white flex items-center gap-2 transition cursor-pointer"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Kembali ke Halaman Utama</span>
+        </button>
+        <div class="text-right">
+          <h2 class="text-sm sm:text-base font-bold text-emerald-100">To-Do List</h2>
+          <p id="todo-progress-label" class="text-[11px] text-emerald-200/75">0 selesai</p>
+        </div>
+      </div>
+
+      <div class="glass-card-green rounded-3xl p-4 sm:p-6 space-y-4">
+        <form onsubmit="handleAddTodo(event)" class="flex gap-2.5">
+          <input
+            id="todo-input"
+            type="text"
+            required
+            placeholder="Tambah aktivitas atau schedule baru..."
+            class="glass-input flex-1 rounded-xl px-4 py-3 text-sm"
+          />
+          <button
+            type="submit"
+            class="btn-green px-5 py-3 rounded-xl text-sm font-semibold text-white whitespace-nowrap flex items-center gap-1.5 cursor-pointer"
+          >
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Tambah</span>
+          </button>
+        </form>
+
+        <div id="todo-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. MODUL CATATAN / DIARY & KANVAS CORAT-CORET (TEMA UNGU)
+    ====================================================================== -->
+    <section id="view-diary" class="view-panel hidden space-y-4">
+      <div class="glass-card-purple rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="navigate('dashboard')"
+          class="px-3.5 py-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-300/25 text-xs sm:text-sm font-medium text-white flex items-center gap-2 transition cursor-pointer"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Kembali ke Halaman Utama</span>
+        </button>
+        <div class="text-right">
+          <h2 class="text-sm sm:text-base font-bold text-purple-100">Catatan &amp; Diary</h2>
+          <p class="text-[11px] text-purple-200/75">Catatan harian &amp; kanvas corat-coret</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <div class="lg:col-span-2 space-y-4">
+          <form onsubmit="handleSaveDiary(event)" class="glass-card-purple rounded-3xl p-4 sm:p-5 space-y-3 h-fit">
+            <div class="flex items-center justify-between">
+              <h3 id="diary-form-title" class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+                <i data-lucide="feather" class="w-4 h-4 text-purple-300"></i>
+                <span>Tulis Catatan Baru</span>
+              </h3>
+              <button
+                type="button"
+                id="btn-diary-cancel-edit"
+                onclick="resetDiaryForm()"
+                class="hidden text-[11px] text-purple-300 hover:underline cursor-pointer"
+              >
+                Batal Edit
+              </button>
+            </div>
+            <input type="hidden" id="diary-edit-id" value="" />
+            <div>
+              <label class="block text-xs text-purple-200/85 mb-1">Judul</label>
+              <input
+                id="diary-title"
+                type="text"
+                required
+                placeholder="Judul hari ini..."
+                class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs text-purple-200/85 mb-1">Tanggal</label>
+              <input
+                id="diary-date"
+                type="date"
+                required
+                class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs text-purple-200/85 mb-1">Isi Catatan</label>
+              <textarea
+                id="diary-content"
+                rows="5"
+                required
+                placeholder="Ceritakan apa pun yang ada di pikiranmu hari ini..."
+                class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm resize-y"
+              ></textarea>
+            </div>
+            <button type="submit" class="btn-purple w-full py-2.5 rounded-xl text-sm font-semibold text-white cursor-pointer">
+              Simpan Catatan
+            </button>
+          </form>
+
+          <!-- Kanvas Corat-Coret -->
+          <div class="glass-card-purple rounded-3xl p-4 sm:p-5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5">
+                <i data-lucide="pen-tool" class="w-4 h-4 text-purple-300"></i>
+                <span>Corat-Coret</span>
+              </h3>
+              <div class="flex items-center gap-2">
+                <input id="doodle-color" type="color" value="#D8B4FE" class="w-6 h-6 rounded bg-transparent border-0 cursor-pointer" title="Warna pena" />
+                <input id="doodle-size" type="range" min="1" max="12" value="3" class="w-16 accent-purple-400 cursor-pointer" title="Ukuran kuas" />
+                <button
+                  type="button"
+                  onclick="clearDoodleCanvas()"
+                  class="px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/40 text-[11px] text-purple-100 cursor-pointer"
+                >
+                  Bersihkan
+                </button>
+              </div>
+            </div>
+            <canvas
+              id="diary-doodle-canvas"
+              class="w-full h-36 rounded-2xl bg-[#1a0b28]/85 border border-purple-300/20 touch-none cursor-crosshair block"
+            ></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card-purple rounded-3xl p-4 sm:p-5 lg:col-span-3 space-y-3 h-fit">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-semibold text-white">Daftar Catatan Tersimpan</h3>
+            <span id="diary-count" class="text-[11px] text-purple-200/70">0 entri</span>
+          </div>
+          <div id="diary-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. MODUL turun.story (TEMA ABU-ABU • TABEL SALDO OTOMATIS)
+    ====================================================================== -->
+    <section id="view-turun" class="view-panel hidden space-y-4">
+      <div class="glass-card-slate rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="navigate('dashboard')"
+          class="px-3.5 py-2 rounded-xl bg-slate-500/20 hover:bg-slate-500/35 border border-slate-300/25 text-xs sm:text-sm font-medium text-white flex items-center gap-2 transition cursor-pointer"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Kembali ke Halaman Utama</span>
+        </button>
+        <div class="text-right">
+          <h2 class="text-sm sm:text-base font-bold text-slate-100">turun.story</h2>
+          <p class="text-[11px] text-slate-300/75">Pembukuan Vendor Fotografi</p>
+        </div>
+      </div>
+
+      <div class="glass-card-slate rounded-3xl overflow-hidden relative h-40 sm:h-48">
+        <img id="turun-header-photo" src="" alt="Header turun.story" class="w-full h-full object-cover origin-center transition-transform duration-150" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-900/50 to-transparent"></div>
+        <button
+          type="button"
+          onclick="openCoverEditor('turun')"
+          class="absolute top-3 right-3 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-900/85 hover:bg-slate-700 text-white border border-slate-300/25 backdrop-blur-md flex items-center gap-1.5 cursor-pointer"
+        >
+          <i data-lucide="crop" class="w-3.5 h-3.5"></i>
+          <span>Edit &amp; Crop Sampul</span>
+        </button>
+        <div class="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">turun.story</h3>
+            <p class="text-xs text-slate-200/80">Pencatatan kas vendor bersama tim</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-slate-950/60 border border-slate-300/20 backdrop-blur-md">
+            <span class="block text-[10px] uppercase tracking-wider text-slate-300/75">Saldo Akhir</span>
+            <span id="turun-final-balance" class="text-base sm:text-lg font-bold text-slate-100">Rp 0</span>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="handleAddTurunRow(event)" class="glass-card-slate rounded-3xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-slate-200/85 mb-1">Tanggal</label>
+          <input id="turun-date" type="date" required class="glass-input w-full rounded-xl px-2.5 py-2.5 text-xs sm:text-sm" />
+        </div>
+        <div class="sm:col-span-4">
+          <label class="block text-xs text-slate-200/85 mb-1">Catatan</label>
+          <input id="turun-note" type="text" required placeholder="DP Prewedding, Sewa lensa..." class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-slate-200/85 mb-1">Jenis</label>
+          <select id="turun-type" class="glass-input w-full rounded-xl px-2.5 py-2.5 text-sm bg-slate-950">
+            <option value="in">Pemasukan (+)</option>
+            <option value="out">Pengeluaran (-)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-slate-200/85 mb-1">Nominal</label>
+          <div class="relative">
+            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-300/75">Rp</span>
+            <input
+              id="turun-amount"
+              type="text"
+              inputmode="numeric"
+              required
+              placeholder="250.000"
+              oninput="formatRupiahInput(this)"
+              class="glass-input w-full rounded-xl pl-8 pr-2.5 py-2.5 text-sm font-semibold"
+            />
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <button type="submit" class="btn-slate w-full py-2.5 rounded-xl text-sm font-semibold text-white cursor-pointer">
+            Tambah
+          </button>
+        </div>
+      </form>
+
+      <div class="glass-card-slate rounded-3xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="bg-slate-400/10 border-b border-slate-300/15 text-[11px] uppercase tracking-wider text-slate-200/85">
+                <th class="py-3.5 px-4 font-semibold">Catatan</th>
+                <th class="py-3.5 px-4 font-semibold text-right whitespace-nowrap">Pemasukan</th>
+                <th class="py-3.5 px-4 font-semibold text-right whitespace-nowrap">Pengeluaran</th>
+                <th class="py-3.5 px-4 font-semibold text-right whitespace-nowrap">Total Saldo</th>
+                <th class="py-3.5 px-3 font-semibold text-center w-12"></th>
+              </tr>
+            </thead>
+            <tbody id="turun-table-body" class="divide-y divide-slate-300/10 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. MODUL TRIP KARIMUN JAWA (TEMA TEAL/CYAN • KHUSUS PEMASUKAN KAS)
+    ====================================================================== -->
+    <section id="view-karimun" class="view-panel hidden space-y-4">
+      <div class="glass-card-teal rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="navigate('dashboard')"
+          class="px-3.5 py-2 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-300/25 text-xs sm:text-sm font-medium text-white flex items-center gap-2 transition cursor-pointer"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Kembali ke Halaman Utama</span>
+        </button>
+        <div class="text-right">
+          <h2 class="text-sm sm:text-base font-bold text-teal-100">Trip Karimun Jawa</h2>
+          <p class="text-[11px] text-teal-200/75">Kas Masuk Bersama • 7 Anggota</p>
+        </div>
+      </div>
+
+      <!-- Header Banner Trip Karimun Jawa -->
+      <div class="glass-card-teal rounded-3xl overflow-hidden relative h-40 sm:h-48">
+        <img id="karimun-header-photo" src="" alt="Header Trip Karimun Jawa" class="w-full h-full object-cover origin-center transition-transform duration-150" />
+        <div class="absolute inset-0 bg-gradient-to-t from-cyan-950/92 via-teal-950/50 to-transparent"></div>
+        <button
+          type="button"
+          onclick="openCoverEditor('karimun')"
+          class="absolute top-3 right-3 px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-950/85 hover:bg-teal-800 text-white border border-teal-300/25 backdrop-blur-md flex items-center gap-1.5 cursor-pointer"
+        >
+          <i data-lucide="crop" class="w-3.5 h-3.5"></i>
+          <span>Edit &amp; Crop Sampul</span>
+        </button>
+        <div class="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">Trip Karimun Jawa</h3>
+            <p class="text-xs text-teal-100/80">Baqir, Habib, Khoirul, Radif, Samsul, Ubed &amp; Tomi</p>
+          </div>
+          <!-- Kartu Ringkasan: HANYA Total Kas Terkumpul -->
+          <div class="px-4 py-2 rounded-2xl bg-cyan-950/70 border border-teal-300/30 backdrop-blur-md">
+            <span class="block text-[10px] uppercase tracking-wider text-teal-200/80">Total Kas Terkumpul</span>
+            <span id="karimun-total-display" class="text-base sm:text-lg font-bold text-teal-100">Rp 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Tambah Pemasukan Kas -->
+      <form onsubmit="handleAddKarimunDeposit(event)" class="glass-card-teal rounded-3xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+        <div class="sm:col-span-3">
+          <label class="block text-xs text-teal-100/85 mb-1">Pilih Anggota</label>
+          <select id="karimun-member-select" required class="glass-input w-full rounded-xl px-3 py-2.5 text-sm bg-cyan-950"></select>
+        </div>
+        <div class="sm:col-span-3">
+          <label class="block text-xs text-teal-100/85 mb-1">Nominal (Rupiah)</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-teal-200/80">Rp</span>
+            <input
+              id="karimun-amount"
+              type="text"
+              inputmode="numeric"
+              required
+              placeholder="150.000"
+              oninput="formatRupiahInput(this)"
+              class="glass-input w-full rounded-xl pl-9 pr-3 py-2.5 text-sm font-semibold"
+            />
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-teal-100/85 mb-1">Tanggal</label>
+          <input id="karimun-date" type="date" required class="glass-input w-full rounded-xl px-2.5 py-2.5 text-xs sm:text-sm" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-teal-100/85 mb-1">Catatan (Opsional)</label>
+          <input id="karimun-note" type="text" placeholder="Setoran ke-2..." class="glass-input w-full rounded-xl px-3 py-2.5 text-sm" />
+        </div>
+        <div class="sm:col-span-2">
+          <button type="submit" class="btn-teal w-full py-2.5 rounded-xl text-sm font-semibold text-white cursor-pointer">
+            + Tambah Kas
+          </button>
+        </div>
+      </form>
+
+      <!-- Grid 7 Kartu Profil Anggota -->
+      <div id="karimun-members-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+    </section>
+
+  </div>
+
+  <!-- Input File Tersembunyi untuk Upload Foto Anggota Karimun Jawa -->
+  <input id="karimun-member-photo-input" type="file" accept="image/*" class="hidden" onchange="handleMemberPhotoSelected(event)" />
+
+  <!-- =====================================================================
+       MODAL UNIVERSAL: EDIT & CROP FOTO SAMPUL (Dashboard / turun.story / Karimun)
+  ====================================================================== -->
+  <div id="modal-cover" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl w-full max-w-lg p-5 space-y-4 border border-white/20">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="modal-cover-title" class="text-base font-bold text-white">Edit &amp; Crop Foto Sampul</h3>
+          <p class="text-[11px] text-rose-200/70">Geser foto langsung di area pratinjau atau gunakan slider</p>
+        </div>
+        <button type="button" onclick="closeCoverEditor()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="cover-crop-viewport" class="relative w-full h-48 rounded-2xl overflow-hidden bg-maroon-950 border border-white/15 select-none touch-none cursor-grab active:cursor-grabbing">
+        <img id="cover-preview-img" src="" alt="Preview Sampul" class="w-full h-full object-cover origin-center pointer-events-none" draggable="false" />
+        <div class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/55 text-[10px] text-white/80 pointer-events-none backdrop-blur-sm">
+          Drag untuk geser
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium text-white cursor-pointer">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span>Pilih Foto dari Perangkat</span>
+          <input type="file" accept="image/*" class="hidden" onchange="handleCoverFileSelected(event)" />
+        </label>
+        <button type="button" onclick="resetCoverToDefault()" class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-400/30 text-xs font-medium text-rose-200 cursor-pointer">
+          Hapus / Reset Default
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <div class="flex justify-between text-rose-200/80 mb-1">
+            <span>Zoom</span>
+            <span id="cover-zoom-val">100%</span>
+          </div>
+          <input id="cover-zoom-slider" type="range" min="100" max="250" value="100" oninput="updateCoverPreviewTransform()" class="w-full accent-rose-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <div class="flex justify-between text-rose-200/80 mb-1">
+              <span>Posisi Horizontal (X)</span>
+              <span id="cover-x-val">0%</span>
+            </div>
+            <input id="cover-x-slider" type="range" min="-50" max="50" value="0" oninput="updateCoverPreviewTransform()" class="w-full accent-rose-500" />
+          </div>
+          <div>
+            <div class="flex justify-between text-rose-200/80 mb-1">
+              <span>Posisi Vertikal (Y)</span>
+              <span id="cover-y-val">0%</span>
+            </div>
+            <input id="cover-y-slider" type="range" min="-50" max="50" value="0" oninput="updateCoverPreviewTransform()" class="w-full accent-rose-500" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeCoverEditor()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white cursor-pointer">
+          Batal
+        </button>
+        <button type="button" onclick="saveCoverSettings()" class="btn-maroon px-5 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer">
+          Simpan Sampul
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: TAMBAH / EDIT JADWAL KALENDER
+  ====================================================================== -->
+  <div id="modal-calendar-event" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+    <form onsubmit="handleSaveCalendarEvent(event)" class="glass-card-blue rounded-3xl w-full max-w-md p-5 space-y-3.5 border border-sky-300/30 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="modal-cal-title" class="text-base font-bold text-white">Tambah / Edit Jadwal</h3>
+          <p id="modal-cal-date-label" class="text-xs text-sky-200/75"></p>
+        </div>
+        <button type="button" onclick="closeCalendarModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <input type="hidden" id="cal-event-id" />
+
+      <div>
+        <label class="block text-xs text-sky-100/85 mb-1">Tanggal</label>
+        <input id="cal-event-date" type="date" required class="glass-input w-full rounded-xl px-3.5 py-2 text-sm" />
+      </div>
+
+      <div>
+        <label class="block text-xs text-sky-100/85 mb-1">Nama Agenda / Deadline</label>
+        <input id="cal-event-title" type="text" required placeholder="Contoh: Meeting klien turun.story" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-xs text-sky-100/85 mb-1">Jam Mulai</label>
+          <input id="cal-event-start" type="time" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-sky-100/85 mb-1">Jam Selesai</label>
+          <input id="cal-event-end" type="time" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs text-sky-100/85 mb-1">Catatan Singkat</label>
+        <textarea id="cal-event-note" rows="2" placeholder="Lokasi, perlengkapan, dll." class="glass-input w-full rounded-xl px-3.5 py-2 text-sm resize-none"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-xs text-sky-100/85 mb-2">Pilih Warna Indikator</label>
+        <div class="space-y-3 p-3.5 rounded-2xl bg-black/25 border border-white/10">
+          <div>
+            <span class="block text-[10px] text-sky-200/70 uppercase tracking-wider mb-1.5">6 Pilihan Warna Utama</span>
+            <div id="cal-primary-colors" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+          </div>
+
+          <div>
+            <span class="block text-[10px] text-sky-200/70 uppercase tracking-wider mb-1.5">Custom Warna (32 Kotak per Blok)</span>
+            <div id="cal-block-colors" class="grid grid-cols-8 gap-1.5"></div>
+          </div>
+
+          <div class="w-full flex items-center gap-2.5 pt-2 border-t border-white/10">
+            <input type="hidden" id="cal-event-color" value="#EF4444" />
+            <div id="cal-color-swatch-preview" class="w-9 h-9 rounded-lg border border-white/25 shrink-0 shadow-inner" style="background: #EF4444;"></div>
+            <div class="flex-1 min-w-0">
+              <span class="block text-[10px] text-sky-200/70 uppercase tracking-wider">Kode Hex</span>
+              <input
+                id="cal-event-color-hex"
+                type="text"
+                value="#EF4444"
+                maxlength="7"
+                oninput="syncCalColorFromHex(this.value)"
+                placeholder="#EF4444"
+                class="glass-input w-full rounded-lg px-2.5 py-1 text-xs font-mono uppercase mt-0.5"
+              />
+            </div>
+            <div id="cal-color-preview-pill" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold text-white border border-white/20 shrink-0" style="background: #EF4444;">
+              Contoh
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template Warna Saya -->
+      <div class="p-3.5 rounded-2xl bg-black/25 border border-white/10 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-semibold text-sky-100 flex items-center gap-1.5">
+            <i data-lucide="palette" class="w-3.5 h-3.5 text-sky-300"></i>
+            <span>Template Warna Saya</span>
+          </label>
+          <span class="text-[10px] text-sky-200/60">Klik untuk pakai</span>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="cal-template-name-input" type="text" maxlength="24" placeholder="Nama (mis: Meeting, Shoot)" class="glass-input flex-1 min-w-0 rounded-xl px-3 py-1.5 text-xs" />
+          <button type="button" onclick="saveColorTemplate()" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-300/30 text-[11px] font-semibold text-white whitespace-nowrap cursor-pointer transition">
+            + Simpan Template
+          </button>
+        </div>
+
+        <div id="cal-color-templates-list" class="flex flex-wrap gap-1.5 min-h-[24px]"></div>
+      </div>
+
+      <!-- Tombol Aksi Modal Kalender -->
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+        <button
+          type="button"
+          id="btn-cal-delete-event"
+          onclick="deleteCalendarEventFromModal()"
+          class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600/25 hover:bg-rose-600/45 border border-rose-400/35 text-xs font-semibold text-rose-200 cursor-pointer transition"
+        >
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <span>Hapus Deadline</span>
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="closeCalendarModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium text-white cursor-pointer transition">
+            Batal
+          </button>
+          <button type="submit" class="btn-blue px-5 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer">
+            Simpan
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal Atur Saldo -->
+  <div id="modal-balance" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <form onsubmit="handleSaveBalance(event)" class="glass-card-yellow rounded-3xl w-full max-w-sm p-5 space-y-4 border border-amber-300/30">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-balance-title" class="text-base font-bold text-white">Atur Saldo</h3>
+        <button type="button" onclick="closeBalanceEditor()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <input type="hidden" id="balance-edit-target" />
+      <div class="relative">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-amber-200/80">Rp</span>
+        <input id="balance-edit-input" type="text" inputmode="numeric" required oninput="formatRupiahInput(this)" class="glass-input w-full rounded-xl pl-10 pr-3.5 py-2.5 text-base font-bold" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeBalanceEditor()" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-medium text-white cursor-pointer">Batal</button>
+        <button type="submit" class="btn-yellow px-5 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer">Simpan</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: REKAP PEMASUKAN ANGGOTA TRIP KARIMUN JAWA
+  ====================================================================== -->
+  <div id="modal-karimun-recap" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-card-teal rounded-3xl w-full max-w-md p-5 space-y-4 border border-teal-300/30 max-h-[88vh] flex flex-col">
+      <!-- Header Modal -->
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-teal-300/15">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="karimun-recap-photo" class="w-12 h-12 rounded-xl overflow-hidden bg-gradient-to-br from-teal-700/80 to-cyan-950 border border-teal-300/35 shrink-0 flex items-center justify-center"></div>
+          <div class="min-w-0">
+            <h3 id="karimun-recap-name" class="text-base font-bold text-white truncate">Nama Anggota</h3>
+            <span class="block text-[10px] uppercase tracking-wider text-teal-200/75">Total Pemasukan</span>
+            <p id="karimun-recap-total" class="text-sm font-bold text-teal-200">Rp 0</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeKarimunRecap()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Daftar Riwayat Setoran -->
+      <div id="karimun-recap-list" class="space-y-2 overflow-y-auto pr-1 flex-1 min-h-[120px] max-h-[340px]"></div>
+
+      <!-- Footer Modal -->
+      <div class="flex justify-end pt-2 border-t border-teal-300/15">
+        <button type="button" onclick="closeKarimunRecap()" class="btn-teal px-5 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =====================================================================
+    // KONFIGURASI & PENYIMPANAN (localStorage)
+    // =====================================================================
+    const STORAGE_KEY = 'hermawan_maroon_spa_v5';
+
+    const DEFAULT_COVER_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3b0c18"/>
+            <stop offset="50%" stop-color="#6b192c"/>
+            <stop offset="100%" stop-color="#1a060a"/>
+          </linearGradient>
+          <radialGradient id="glow" cx="75%" cy="30%" r="55%">
+            <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#3b0c18" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="450" fill="url(#bg)"/>
+        <rect width="1200" height="450" fill="url(#glow)"/>
+        <circle cx="960" cy="120" r="180" fill="#fff" fill-opacity="0.04"/>
+        <circle cx="240" cy="340" r="220" fill="#fda4af" fill-opacity="0.05"/>
+        <path d="M0 360 Q 300 280 600 350 T 1200 310 L 1200 450 L 0 450 Z" fill="#140508" fill-opacity="0.38"/>
+      </svg>
+    `);
+
+    const DEFAULT_TURUN_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="55%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="420" fill="url(#g)"/>
+        <circle cx="900" cy="190" r="120" fill="none" stroke="#cbd5e1" stroke-opacity="0.18" stroke-width="18"/>
+        <circle cx="900" cy="190" r="70" fill="none" stroke="#fff" stroke-opacity="0.12" stroke-width="4"/>
+        <circle cx="900" cy="190" r="28" fill="#94a3b8" fill-opacity="0.2"/>
+      </svg>
+    `);
+
+    const DEFAULT_KARIMUN_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420">
+        <defs>
+          <linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#083344"/>
+            <stop offset="50%" stop-color="#0d9488"/>
+            <stop offset="100%" stop-color="#164e63"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="420" fill="url(#ocean)"/>
+        <circle cx="950" cy="110" r="95" fill="#99f6e4" fill-opacity="0.14"/>
+        <path d="M0 300 Q 250 250 500 300 T 1000 280 T 1200 300 L 1200 420 L 0 420 Z" fill="#042f2e" fill-opacity="0.45"/>
+        <path d="M0 340 Q 300 300 600 345 T 1200 325 L 1200 420 L 0 420 Z" fill="#083344" fill-opacity="0.6"/>
+      </svg>
+    `);
+
+    const KARIMUN_MEMBER_NAMES = ['Baqir', 'Habib', 'Khoirul', 'Radif', 'Samsul', 'Ubed', 'Tomi'];
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function createInitialKarimunMembers() {
+      return KARIMUN_MEMBER_NAMES.map((name, idx) => ({
+        id: 'km-' + name.toLowerCase(),
+        name,
+        photo: ''
+      }));
+    }
+
+    function createInitialState() {
+      const today = getTodayISO();
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+
+      return {
+        cover: { src: DEFAULT_COVER_SVG, zoom: 100, x: 0, y: 0 },
+        turunCover: { src: DEFAULT_TURUN_SVG, zoom: 100, x: 0, y: 0 },
+        karimunCover: { src: DEFAULT_KARIMUN_SVG, zoom: 100, x: 0, y: 0 },
+        calendarEvents: [
+          {
+            id: 'evt-1',
+            date: today,
+            title: 'Meeting klien turun.story',
+            startTime: '09:00',
+            endTime: '10:30',
+            note: 'Bahas konsep prewedding',
+            color: '#EF4444'
+          },
+          {
+            id: 'evt-2',
+            date: today,
+            title: 'Culling foto RAW',
+            startTime: '13:00',
+            endTime: '15:00',
+            note: 'Album Raka & Nisa',
+            color: '#EAB308'
+          },
+          {
+            id: 'evt-3',
+            date: `${y}-${m}-05`,
+            title: 'Sewa lensa 50mm',
+            startTime: '15:00',
+            endTime: '16:00',
+            note: 'Ambil di studio',
+            color: '#EC4899'
+          },
+          {
+            id: 'evt-4',
+            date: `${y}-${m}-20`,
+            title: 'Hunting foto katalog',
+            startTime: '06:30',
+            endTime: '10:00',
+            note: 'Lokasi kota lama',
+            color: '#22C55E'
+          }
+        ],
+        colorTemplates: [
+          { id: 'tpl-1', name: 'Meeting', color: '#EF4444' },
+          { id: 'tpl-2', name: 'Deadline', color: '#EAB308' },
+          { id: 'tpl-3', name: 'Shoot', color: '#22C55E' },
+          { id: 'tpl-4', name: 'Pribadi', color: '#3B82F6' }
+        ],
+        finance: {
+          bank: 2450000,
+          cash: 380000,
+          transactions: [
+            { id: 'tx-1', note: 'DP Job Foto Produk', amount: 750000, type: 'in', account: 'bank', date: today },
+            { id: 'tx-2', note: 'Kopi & makan siang', amount: 45000, type: 'out', account: 'cash', date: today },
+            { id: 'tx-3', note: 'Bensin & parkir', amount: 35000, type: 'out', account: 'cash', date: today }
+          ]
+        },
+        todos: [
+          { id: 'td-1', text: 'Backup file RAW sesi minggu lalu', done: false },
+          { id: 'td-2', text: 'Follow up jadwal revisi foto klien', done: true },
+          { id: 'td-3', text: 'Beli baterai cadangan kamera', done: false }
+        ],
+        diary: [
+          {
+            id: 'dr-1',
+            title: 'Langkah Awal yang Rapi',
+            date: today,
+            content: 'Semua jadwal, keuangan pribadi, pembukuan turun.story, dan kas Trip Karimun Jawa terkumpul di satu ruang pribadi.'
+          }
+        ],
+        turunLedger: [
+          { id: 'tl-1', date: today, note: 'Modal awal kas turun.story', type: 'in', amount: 1500000 },
+          { id: 'tl-2', date: today, note: 'DP Prewedding Raka & Nisa', type: 'in', amount: 850000 },
+          { id: 'tl-3', date: today, note: 'Sewa studio indoor (3 jam)', type: 'out', amount: 450000 }
+        ],
+        karimunMembers: createInitialKarimunMembers(),
+        karimunDeposits: [
+          { id: 'kd-1', memberId: 'km-baqir', amount: 250000, date: today, note: 'DP Tiket Kapal' },
+          { id: 'kd-2', memberId: 'km-habib', amount: 200000, date: today, note: 'Setoran awal' },
+          { id: 'kd-3', memberId: 'km-khoirul', amount: 300000, date: today, note: 'Transfer BCA' },
+          { id: 'kd-4', memberId: 'km-radif', amount: 150000, date: today, note: 'Cash' },
+          { id: 'kd-5', memberId: 'km-samsul', amount: 250000, date: today, note: 'Setoran awal' },
+          { id: 'kd-6', memberId: 'km-ubed', amount: 200000, date: today, note: 'Transfer' },
+          { id: 'kd-7', memberId: 'km-tomi', amount: 350000, date: today, note: 'Lunas tahap 1' }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let currentView = 'dashboard';
+    let calViewDate = new Date();
+    let calEditMode = false;
+    let activeCoverTarget = 'main';
+    let tempCoverData = { src: '', zoom: 100, x: 0, y: 0 };
+    let coverCropDragBound = false;
+    let activeMemberPhotoId = '';
+    let activeKarimunRecapMemberId = '';
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        const initial = createInitialState();
+        return {
+          ...initial,
+          ...parsed,
+          cover: parsed.cover || initial.cover,
+          turunCover: parsed.turunCover || initial.turunCover,
+          karimunCover: parsed.karimunCover || initial.karimunCover,
+          calendarEvents: Array.isArray(parsed.calendarEvents) ? parsed.calendarEvents : initial.calendarEvents,
+          colorTemplates: Array.isArray(parsed.colorTemplates) ? parsed.colorTemplates : initial.colorTemplates,
+          karimunMembers: Array.isArray(parsed.karimunMembers) && parsed.karimunMembers.length === 7 ? parsed.karimunMembers : initial.karimunMembers,
+          karimunDeposits: Array.isArray(parsed.karimunDeposits) ? parsed.karimunDeposits : initial.karimunDeposits
+        };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Penyimpanan penuh. Coba gunakan foto berukuran lebih kecil.', 'error');
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =====================================================================
+    // UTILITAS: FORMAT RUPIAH, ESCAPE HTML & TOAST NOTIFICATION
+    // =====================================================================
+    function formatRupiah(num) {
+      const value = Number(num) || 0;
+      const isNegative = value < 0;
+      const absFormatted = Math.abs(Math.round(value))
+        .toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return `${isNegative ? '-' : ''}Rp ${absFormatted}`;
+    }
+
+    function formatRupiahInput(inputEl) {
+      if (!inputEl) return;
+      const digits = String(inputEl.value || '').replace(/\D/g, '');
+      inputEl.value = digits ? digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
+    }
+
+    function parseRupiahInput(str) {
+      const digits = String(str || '').replace(/\D/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const isError = type === 'error';
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium text-white shadow-xl backdrop-blur-md border transition-all duration-300 ${
+        isError
+          ? 'bg-rose-900/90 border-rose-400/45'
+          : 'bg-maroon-900/90 border-rose-200/25'
+      }`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    // =====================================================================
+    // NAVIGASI SPA & SIDEBAR DRAWER (HAMBURGER MENU)
+    // =====================================================================
+    const VIEW_TITLES = {
+      dashboard: 'Dashboard',
+      calendar: 'Kalender',
+      finance: 'Keuangan • Dompet Hermawan',
+      todo: 'To-Do List',
+      diary: 'Catatan & Diary',
+      turun: 'turun.story',
+      karimun: 'Trip Karimun Jawa'
+    };
+
+    const SIDEBAR_ACTIVE_CLASSES = {
+      dashboard: 'bg-rose-500/25 border-rose-300/45 text-white shadow-md',
+      calendar: 'bg-sky-500/25 border-sky-300/45 text-white shadow-md',
+      finance: 'bg-amber-500/25 border-amber-300/45 text-white shadow-md',
+      todo: 'bg-emerald-500/25 border-emerald-300/45 text-white shadow-md',
+      diary: 'bg-purple-500/25 border-purple-300/45 text-white shadow-md',
+      turun: 'bg-slate-400/25 border-slate-300/45 text-white shadow-md',
+      karimun: 'bg-teal-500/25 border-teal-300/45 text-white shadow-md'
+    };
+
+    function updateSidebarActiveState(viewId) {
+      const titleEl = document.getElementById('topbar-page-title');
+      if (titleEl) titleEl.textContent = VIEW_TITLES[viewId] || 'Dashboard';
+
+      const allActiveTokens = Object.values(SIDEBAR_ACTIVE_CLASSES).join(' ').split(/\s+/).filter(Boolean);
+      document.querySelectorAll('.sidebar-nav-item').forEach((btn) => {
+        btn.classList.remove(...allActiveTokens);
+        btn.classList.add('border-transparent');
+        if (btn.getAttribute('data-nav') === viewId) {
+          btn.classList.remove('border-transparent');
+          btn.classList.add(...(SIDEBAR_ACTIVE_CLASSES[viewId] || '').split(/\s+/).filter(Boolean));
+        }
+      });
+    }
+
+    function openSidebar() {
+      const drawer = document.getElementById('sidebar-drawer');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (drawer) drawer.classList.add('is-open');
+      if (backdrop) backdrop.classList.add('is-open');
+      updateSidebarActiveState(currentView);
+      refreshIcons();
+    }
+
+    function closeSidebar() {
+      const drawer = document.getElementById('sidebar-drawer');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (drawer) drawer.classList.remove('is-open');
+      if (backdrop) backdrop.classList.remove('is-open');
+    }
+
+    function navigateFromSidebar(viewId) {
+      closeSidebar();
+      navigate(viewId);
+    }
+
+    function initSidebarSwipe() {
+      const drawer = document.getElementById('sidebar-drawer');
+      if (!drawer) return;
+      let startX = 0;
+      let currentX = 0;
+      let swiping = false;
+
+      drawer.addEventListener('touchstart', (e) => {
+        if (!drawer.classList.contains('is-open')) return;
+        startX = e.touches[0].clientX;
+        currentX = startX;
+        swiping = true;
+      }, { passive: true });
+
+      drawer.addEventListener('touchmove', (e) => {
+        if (!swiping) return;
+        currentX = e.touches[0].clientX;
+      }, { passive: true });
+
+      drawer.addEventListener('touchend', () => {
+        if (!swiping) return;
+        swiping = false;
+        if (startX - currentX > 60) {
+          closeSidebar();
+        }
+      });
+    }
+
+    function navigate(viewId) {
+      currentView = viewId;
+      document.querySelectorAll('.view-panel').forEach((el) => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.remove('hidden');
+      updateSidebarActiveState(viewId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (viewId === 'dashboard') renderDashboard();
+      if (viewId === 'calendar') renderCalendar();
+      if (viewId === 'finance') renderFinance();
+      if (viewId === 'todo') renderTodos();
+      if (viewId === 'diary') {
+        renderDiary();
+        initDoodleCanvas();
+      }
+      if (viewId === 'turun') renderTurun();
+      if (viewId === 'karimun') renderKarimun();
+      refreshIcons();
+    }
+
+    // =====================================================================
+    // 1. DASHBOARD
+    // =====================================================================
+    function renderDashboard() {
+      const now = new Date();
+      document.getElementById('dashboard-date-label').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const coverImg = document.getElementById('cover-image');
+      coverImg.src = state.cover.src || DEFAULT_COVER_SVG;
+      coverImg.style.transform = `translate(${state.cover.x}%, ${state.cover.y}%) scale(${state.cover.zoom / 100})`;
+
+      const tc = state.turunCover;
+      const tcTransform = `translate(${tc.x}%, ${tc.y}%) scale(${tc.zoom / 100})`;
+      const turunCard = document.getElementById('turun-card-photo');
+      turunCard.src = tc.src || DEFAULT_TURUN_SVG;
+      turunCard.style.transform = tcTransform;
+
+      const kc = state.karimunCover;
+      const kcTransform = `translate(${kc.x}%, ${kc.y}%) scale(${kc.zoom / 100})`;
+      const karimunCard = document.getElementById('karimun-card-photo');
+      karimunCard.src = kc.src || DEFAULT_KARIMUN_SVG;
+      karimunCard.style.transform = kcTransform;
+
+      document.getElementById('dash-cal-summary').textContent = `${state.calendarEvents.length} agenda tersimpan`;
+      const totalMoney = (state.finance.bank || 0) + (state.finance.cash || 0);
+      document.getElementById('dash-fin-summary').textContent = formatRupiah(totalMoney);
+      const pendingTodo = state.todos.filter((t) => !t.done).length;
+      document.getElementById('dash-todo-summary').textContent = `${pendingTodo} tugas aktif`;
+      document.getElementById('dash-diary-summary').textContent = `${state.diary.length} catatan`;
+
+      const turunBalance = state.turunLedger.reduce(
+        (acc, row) => acc + (row.type === 'in' ? row.amount : -row.amount),
+        0
+      );
+      document.getElementById('dash-turun-balance').textContent = formatRupiah(turunBalance);
+
+      const karimunTotal = state.karimunDeposits.reduce((acc, d) => acc + d.amount, 0);
+      document.getElementById('dash-karimun-total').textContent = formatRupiah(karimunTotal);
+    }
+
+    // =====================================================================
+    // MODAL UNIVERSAL: EDIT & CROP SAMPUL (main / turun / karimun)
+    // =====================================================================
+    function getCoverConfigByTarget(target) {
+      if (target === 'turun') return { key: 'turunCover', title: 'Edit & Crop Sampul turun.story', def: DEFAULT_TURUN_SVG };
+      if (target === 'karimun') return { key: 'karimunCover', title: 'Edit & Crop Sampul Trip Karimun Jawa', def: DEFAULT_KARIMUN_SVG };
+      return { key: 'cover', title: 'Edit & Crop Foto Sampul Utama', def: DEFAULT_COVER_SVG };
+    }
+
+    function openCoverEditor(target = 'main') {
+      activeCoverTarget = target;
+      const cfg = getCoverConfigByTarget(target);
+      tempCoverData = { ...(state[cfg.key] || { src: cfg.def, zoom: 100, x: 0, y: 0 }) };
+      document.getElementById('modal-cover-title').textContent = cfg.title;
+      document.getElementById('cover-preview-img').src = tempCoverData.src || cfg.def;
+      document.getElementById('cover-zoom-slider').value = tempCoverData.zoom;
+      document.getElementById('cover-x-slider').value = tempCoverData.x;
+      document.getElementById('cover-y-slider').value = tempCoverData.y;
+      updateCoverPreviewTransform();
+      initCoverCropDrag();
+      const modal = document.getElementById('modal-cover');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshIcons();
+    }
+
+    function closeCoverEditor() {
+      const modal = document.getElementById('modal-cover');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleCoverFileSelected(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        tempCoverData.src = ev.target.result;
+        tempCoverData.zoom = 100;
+        tempCoverData.x = 0;
+        tempCoverData.y = 0;
+        document.getElementById('cover-preview-img').src = tempCoverData.src;
+        document.getElementById('cover-zoom-slider').value = 100;
+        document.getElementById('cover-x-slider').value = 0;
+        document.getElementById('cover-y-slider').value = 0;
+        updateCoverPreviewTransform();
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function resetCoverToDefault() {
+      const cfg = getCoverConfigByTarget(activeCoverTarget);
+      tempCoverData = { src: cfg.def, zoom: 100, x: 0, y: 0 };
+      document.getElementById('cover-preview-img').src = tempCoverData.src;
+      document.getElementById('cover-zoom-slider').value = 100;
+      document.getElementById('cover-x-slider').value = 0;
+      document.getElementById('cover-y-slider').value = 0;
+      updateCoverPreviewTransform();
+      showToast('Pratinjau direset ke sampul default');
+    }
+
+    function updateCoverPreviewTransform() {
+      const zoom = Number(document.getElementById('cover-zoom-slider').value);
+      const x = Number(document.getElementById('cover-x-slider').value);
+      const y = Number(document.getElementById('cover-y-slider').value);
+      tempCoverData.zoom = zoom;
+      tempCoverData.x = x;
+      tempCoverData.y = y;
+      document.getElementById('cover-zoom-val').textContent = `${zoom}%`;
+      document.getElementById('cover-x-val').textContent = `${x}%`;
+      document.getElementById('cover-y-val').textContent = `${y}%`;
+      document.getElementById('cover-preview-img').style.transform = `translate(${x}%, ${y}%) scale(${zoom / 100})`;
+    }
+
+    function initCoverCropDrag() {
+      if (coverCropDragBound) return;
+      const viewport = document.getElementById('cover-crop-viewport');
+      if (!viewport) return;
+      coverCropDragBound = true;
+
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let originX = 0;
+      let originY = 0;
+
+      function getPoint(ev) {
+        const t = ev.touches ? ev.touches[0] : ev;
+        return { x: t.clientX, y: t.clientY };
+      }
+
+      function onDown(ev) {
+        dragging = true;
+        const p = getPoint(ev);
+        startX = p.x;
+        startY = p.y;
+        originX = Number(document.getElementById('cover-x-slider').value) || 0;
+        originY = Number(document.getElementById('cover-y-slider').value) || 0;
+      }
+
+      function onMove(ev) {
+        if (!dragging) return;
+        if (ev.touches) ev.preventDefault();
+        const p = getPoint(ev);
+        const rect = viewport.getBoundingClientRect();
+        const dxPct = ((p.x - startX) / Math.max(1, rect.width)) * 100;
+        const dyPct = ((p.y - startY) / Math.max(1, rect.height)) * 100;
+        const newX = Math.max(-50, Math.min(50, Math.round(originX + dxPct)));
+        const newY = Math.max(-50, Math.min(50, Math.round(originY + dyPct)));
+        document.getElementById('cover-x-slider').value = newX;
+        document.getElementById('cover-y-slider').value = newY;
+        updateCoverPreviewTransform();
+      }
+
+      function onUp() {
+        dragging = false;
+      }
+
+      viewport.addEventListener('mousedown', onDown);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      viewport.addEventListener('touchstart', onDown, { passive: true });
+      viewport.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onUp);
+    }
+
+    function saveCoverSettings() {
+      const cfg = getCoverConfigByTarget(activeCoverTarget);
+      state[cfg.key] = { ...tempCoverData };
+      saveState();
+      renderDashboard();
+      if (activeCoverTarget === 'turun') renderTurun();
+      if (activeCoverTarget === 'karimun') renderKarimun();
+      closeCoverEditor();
+      showToast('Foto sampul berhasil disimpan');
+    }
+
+    // =====================================================================
+    // 2. MODUL KALENDER (TEMA BIRU • GRID 7 KOLOM LURUS SEJAJAR)
+    // =====================================================================
+    const CAL_PRIMARY_COLORS = [
+      { name: 'Merah', hex: '#EF4444' },
+      { name: 'Kuning', hex: '#EAB308' },
+      { name: 'Hijau', hex: '#22C55E' },
+      { name: 'Biru', hex: '#3B82F6' },
+      { name: 'Ungu', hex: '#A855F7' },
+      { name: 'Pink', hex: '#EC4899' }
+    ];
+
+    const CAL_BLOCK_COLORS = [
+      '#FCA5A5', '#EF4444', '#DC2626', '#991B1B',
+      '#FDBA74', '#F97316', '#EA580C', '#9A3412',
+      '#FDE047', '#EAB308', '#CA8A04', '#854D0E',
+      '#86EFAC', '#22C55E', '#16A34A', '#166534',
+      '#5EEAD4', '#14B8A6', '#0D9488', '#115E59',
+      '#93C5FD', '#3B82F6', '#2563EB', '#1E40AF',
+      '#A5B4FC', '#6366F1', '#D8B4FE', '#A855F7',
+      '#F9A8D4', '#EC4899', '#94A3B8', '#475569'
+    ];
+
+    function toggleCalendarEditMode() {
+      calEditMode = !calEditMode;
+      renderCalendar();
+      showToast(calEditMode ? 'Mode Edit Kalender aktif' : 'Mode Edit Kalender nonaktif');
+    }
+
+    function changeCalendarMonth(delta) {
+      calViewDate.setMonth(calViewDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    function goToTodayMonth() {
+      calViewDate = new Date();
+      renderCalendar();
+    }
+
+    function formatEventTime(ev) {
+      if (ev.startTime && ev.endTime) return `${ev.startTime} - ${ev.endTime}`;
+      if (ev.startTime) return ev.startTime;
+      return '';
+    }
+
+    function renderCalendar() {
+      const toggleBtn = document.getElementById('btn-cal-edit-toggle');
+      const toggleLabel = document.getElementById('cal-edit-label');
+      if (calEditMode) {
+        toggleBtn.className = 'px-3.5 py-2 rounded-xl border border-sky-300/70 bg-blue-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer shadow-lg shadow-blue-900/50';
+        toggleLabel.textContent = 'Mode Edit: AKTIF';
+      } else {
+        toggleBtn.className = 'px-3.5 py-2 rounded-xl border border-sky-300/25 bg-sky-500/15 hover:bg-sky-500/25 text-sky-100 text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer';
+        toggleLabel.textContent = 'Mode Edit: Nonaktif';
+      }
+
+      const year = calViewDate.getFullYear();
+      const month = calViewDate.getMonth();
+      document.getElementById('cal-month-title').textContent = calViewDate.toLocaleDateString('id-ID', {
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const firstDay = new Date(year, month, 1);
+      const startWeekday = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayISO = getTodayISO();
+
+      const gridContainer = document.getElementById('calendar-grid');
+      gridContainer.innerHTML = '';
+
+      for (let i = 0; i < startWeekday; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'calendar-cell is-empty';
+        gridContainer.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateISO = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const events = state.calendarEvents.filter((ev) => ev.date === dateISO);
+
+        const cell = document.createElement('div');
+        cell.className = `calendar-cell p-1 sm:p-2 ${dateISO === todayISO ? 'is-today' : ''}`;
+
+        const addBtnHtml = calEditMode
+          ? `<button type="button" onclick="openCalendarModal('${dateISO}')" class="w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-blue-500/85 hover:bg-blue-400 text-white flex items-center justify-center cursor-pointer shrink-0" title="Tambah jadwal"><i data-lucide="plus" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i></button>`
+          : '';
+
+        const eventsHtml = events
+          .map((ev) => {
+            const timeText = formatEventTime(ev);
+            const evColor = ev.color || '#EF4444';
+            return `
+          <div class="rounded-md sm:rounded-lg p-1 sm:p-1.5 text-[9px] sm:text-[10px] leading-tight border border-white/10 min-w-0" style="background: ${evColor}28; border-left: 3px solid ${evColor};">
+            <div class="font-semibold text-white break-words">${escapeHTML(ev.title)}</div>
+            ${timeText ? `<div class="text-sky-100/85 mt-0.5 flex items-center gap-0.5 sm:gap-1"><i data-lucide="clock" class="w-2.5 h-2.5 shrink-0 hidden sm:inline"></i><span class="truncate">${escapeHTML(timeText)}</span></div>` : ''}
+            ${ev.note ? `<div class="text-sky-200/75 mt-0.5 break-words hidden sm:block">${escapeHTML(ev.note)}</div>` : ''}
+            ${
+              calEditMode
+                ? `<div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1 pt-1 border-t border-white/10">
+                    <button type="button" onclick="openCalendarModal('${dateISO}', '${ev.id}')" class="text-sky-300 hover:text-sky-200 flex items-center gap-0.5 cursor-pointer" title="Edit jadwal">
+                      <i data-lucide="pencil" class="w-2.5 h-2.5"></i><span class="hidden sm:inline">Edit</span>
+                    </button>
+                    <button type="button" onclick="deleteCalendarEvent('${ev.id}')" class="text-rose-300 hover:text-rose-200 flex items-center gap-0.5 cursor-pointer" title="Hapus jadwal">
+                      <i data-lucide="trash-2" class="w-2.5 h-2.5"></i><span class="hidden sm:inline">Hapus</span>
+                    </button>
+                  </div>`
+                : ''
+            }
+          </div>`;
+          })
+          .join('');
+
+        cell.innerHTML = `
+          <div class="flex items-center justify-between gap-1 mb-1 sm:mb-1.5">
+            <span class="text-[11px] sm:text-xs font-bold ${dateISO === todayISO ? 'text-sky-300' : 'text-white/90'}">${day}</span>
+            ${addBtnHtml}
+          </div>
+          <div class="space-y-1 flex-1 min-w-0">${eventsHtml}</div>
+        `;
+        gridContainer.appendChild(cell);
+      }
+
+      const totalCells = startWeekday + daysInMonth;
+      const remainder = totalCells % 7;
+      if (remainder !== 0) {
+        for (let i = 0; i < 7 - remainder; i++) {
+          const emptyEnd = document.createElement('div');
+          emptyEnd.className = 'calendar-cell is-empty';
+          gridContainer.appendChild(emptyEnd);
+        }
+      }
+
+      refreshIcons();
+    }
+
+    function openCalendarModal(dateISO, eventId = '') {
+      document.getElementById('cal-event-date').value = dateISO;
+      document.getElementById('cal-event-id').value = eventId;
+      const d = new Date(dateISO + 'T00:00:00');
+      document.getElementById('modal-cal-date-label').textContent = d.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const delBtn = document.getElementById('btn-cal-delete-event');
+      const modalTitle = document.getElementById('modal-cal-title');
+
+      if (eventId) {
+        const ev = state.calendarEvents.find((item) => item.id === eventId);
+        if (ev) {
+          document.getElementById('cal-event-title').value = ev.title;
+          document.getElementById('cal-event-start').value = ev.startTime || '';
+          document.getElementById('cal-event-end').value = ev.endTime || '';
+          document.getElementById('cal-event-note').value = ev.note || '';
+          pickCalColor(ev.color || '#EF4444');
+        }
+        modalTitle.textContent = 'Edit Jadwal / Deadline';
+        delBtn.classList.remove('hidden');
+        delBtn.classList.add('inline-flex');
+      } else {
+        document.getElementById('cal-event-title').value = '';
+        document.getElementById('cal-event-start').value = '';
+        document.getElementById('cal-event-end').value = '';
+        document.getElementById('cal-event-note').value = '';
+        pickCalColor('#EF4444');
+        modalTitle.textContent = 'Tambah Jadwal / Deadline';
+        delBtn.classList.add('hidden');
+        delBtn.classList.remove('inline-flex');
+      }
+
+      const modal = document.getElementById('modal-calendar-event');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderCalColorPickers();
+      renderColorTemplates();
+      refreshIcons();
+    }
+
+    function closeCalendarModal() {
+      const modal = document.getElementById('modal-calendar-event');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderCalColorPickers() {
+      const currentColor = (document.getElementById('cal-event-color')?.value || '#EF4444').toUpperCase();
+
+      const primaryContainer = document.getElementById('cal-primary-colors');
+      if (primaryContainer) {
+        primaryContainer.innerHTML = CAL_PRIMARY_COLORS.map((c) => {
+          const isActive = c.hex.toUpperCase() === currentColor;
+          return `
+            <button
+              type="button"
+              onclick="pickCalColor('${c.hex}')"
+              class="flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-xl border text-[11px] font-medium transition cursor-pointer ${
+                isActive
+                  ? 'bg-white/20 border-white ring-2 ring-white/80 text-white shadow-md scale-[1.03]'
+                  : 'bg-white/5 hover:bg-white/15 border-white/15 text-sky-100/90'
+              }"
+              title="${c.name} (${c.hex})"
+            >
+              <span class="w-3 h-3 rounded-full border border-white/40 shrink-0" style="background: ${c.hex};"></span>
+              <span>${c.name}</span>
+            </button>`;
+        }).join('');
+      }
+
+      const blockContainer = document.getElementById('cal-block-colors');
+      if (blockContainer) {
+        blockContainer.innerHTML = CAL_BLOCK_COLORS.map((hex) => {
+          const isActive = hex.toUpperCase() === currentColor;
+          return `
+            <button
+              type="button"
+              onclick="pickCalColor('${hex}')"
+              class="w-full aspect-square rounded-md border transition cursor-pointer ${
+                isActive
+                  ? 'border-white ring-2 ring-white scale-110 z-10 shadow-md'
+                  : 'border-white/20 hover:scale-105 hover:border-white/60'
+              }"
+              style="background: ${hex};"
+              title="${hex}"
+            ></button>`;
+        }).join('');
+      }
+    }
+
+    function applyCalColorUI(hex) {
+      const normalized = String(hex || '#EF4444').toUpperCase();
+      document.getElementById('cal-event-color').value = normalized;
+      const hexInput = document.getElementById('cal-event-color-hex');
+      if (hexInput && document.activeElement !== hexInput) hexInput.value = normalized;
+      document.getElementById('cal-color-swatch-preview').style.background = normalized;
+      document.getElementById('cal-color-preview-pill').style.background = normalized;
+      renderCalColorPickers();
+    }
+
+    function pickCalColor(hex) {
+      const normalized = String(hex || '#EF4444').toUpperCase();
+      document.getElementById('cal-event-color-hex').value = normalized;
+      applyCalColorUI(normalized);
+    }
+
+    function syncCalColorFromHex(val) {
+      const clean = String(val || '').trim();
+      const withHash = clean.startsWith('#') ? clean : '#' + clean;
+      if (/^#[0-9a-fA-F]{6}$/.test(withHash)) {
+        applyCalColorUI(withHash);
+      }
+    }
+
+    function renderColorTemplates() {
+      const container = document.getElementById('cal-color-templates-list');
+      const templates = Array.isArray(state.colorTemplates) ? state.colorTemplates : [];
+      if (!templates.length) {
+        container.innerHTML = `<p class="text-[11px] text-sky-200/50 italic">Belum ada template tersimpan.</p>`;
+        return;
+      }
+
+      container.innerHTML = templates
+        .map(
+          (tpl) => `
+        <div class="inline-flex items-center gap-1.5 pl-2 pr-1.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] text-white transition">
+          <button
+            type="button"
+            onclick="pickCalColor('${escapeHTML(tpl.color)}')"
+            class="inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span class="w-3 h-3 rounded-full border border-white/40 shrink-0" style="background: ${escapeHTML(tpl.color)};"></span>
+            <span class="font-medium">${escapeHTML(tpl.name)}</span>
+          </button>
+          <button
+            type="button"
+            onclick="deleteColorTemplate('${escapeHTML(tpl.id)}')"
+            class="w-4 h-4 rounded-full hover:bg-rose-500/60 flex items-center justify-center text-sky-200/80 hover:text-white text-[10px] leading-none cursor-pointer"
+            title="Hapus template"
+          >×</button>
+        </div>`
+        )
+        .join('');
+    }
+
+    function saveColorTemplate() {
+      const nameInput = document.getElementById('cal-template-name-input');
+      const name = (nameInput?.value || '').trim();
+      const color = (document.getElementById('cal-event-color')?.value || '#EF4444').toUpperCase();
+
+      if (!name) {
+        showToast('Isi nama template warna terlebih dahulu', 'error');
+        nameInput?.focus();
+        return;
+      }
+
+      state.colorTemplates.push({ id: 'tpl-' + Date.now(), name, color });
+      saveState();
+      nameInput.value = '';
+      renderColorTemplates();
+      showToast(`Template "${name}" disimpan`);
+    }
+
+    function deleteColorTemplate(id) {
+      state.colorTemplates = state.colorTemplates.filter((t) => t.id !== id);
+      saveState();
+      renderColorTemplates();
+      showToast('Template warna dihapus');
+    }
+
+    function handleSaveCalendarEvent(e) {
+      e.preventDefault();
+      const id = document.getElementById('cal-event-id').value;
+      const payload = {
+        id: id || 'evt-' + Date.now(),
+        date: document.getElementById('cal-event-date').value,
+        title: document.getElementById('cal-event-title').value.trim(),
+        startTime: document.getElementById('cal-event-start').value,
+        endTime: document.getElementById('cal-event-end').value,
+        note: document.getElementById('cal-event-note').value.trim(),
+        color: document.getElementById('cal-event-color').value
+      };
+
+      if (id) {
+        state.calendarEvents = state.calendarEvents.map((item) => (item.id === id ? payload : item));
+        showToast('Deadline berhasil diperbarui');
+      } else {
+        state.calendarEvents.push(payload);
+        showToast('Deadline ditambahkan ke tanggal');
+      }
+
+      saveState();
+      closeCalendarModal();
+      renderCalendar();
+    }
+
+    function deleteCalendarEvent(eventId) {
+      state.calendarEvents = state.calendarEvents.filter((item) => item.id !== eventId);
+      saveState();
+      renderCalendar();
+      showToast('Deadline berhasil dihapus');
+    }
+
+    function deleteCalendarEventFromModal() {
+      const eventId = document.getElementById('cal-event-id').value;
+      if (!eventId) return;
+      closeCalendarModal();
+      deleteCalendarEvent(eventId);
+    }
+
+    // =====================================================================
+    // 3. MODUL KEUANGAN (DOMPET HERMAWAN - TEMA KUNING)
+    // =====================================================================
+    function renderFinance() {
+      document.getElementById('fin-bank-display').textContent = formatRupiah(state.finance.bank);
+      document.getElementById('fin-cash-display').textContent = formatRupiah(state.finance.cash);
+      const totalExp = state.finance.transactions
+        .filter((tx) => tx.type === 'out')
+        .reduce((sum, tx) => sum + tx.amount, 0);
+      document.getElementById('fin-expense-display').textContent = formatRupiah(totalExp);
+      document.getElementById('fin-tx-count').textContent = `${state.finance.transactions.length} transaksi`;
+
+      const list = document.getElementById('fin-tx-list');
+      if (!state.finance.transactions.length) {
+        list.innerHTML = `<p class="text-xs text-amber-200/55 text-center py-8">Belum ada transaksi tercatat.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.finance.transactions
+        .slice()
+        .reverse()
+        .map(
+          (tx) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-black/25 border border-amber-200/15 hover:border-amber-200/30 transition">
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-white truncate">${escapeHTML(tx.note)}</p>
+            <p class="text-[11px] text-amber-200/65 mt-0.5 flex items-center gap-1">
+              <span>${tx.account === 'bank' ? 'Bank' : 'Cash'}</span> • <span>${escapeHTML(tx.date || '')}</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-sm font-bold ${tx.type === 'in' ? 'text-emerald-300' : 'text-amber-300'}">
+              ${tx.type === 'in' ? '+' : '-'}${formatRupiah(tx.amount)}
+            </span>
+            <button type="button" onclick="deleteFinanceTx('${tx.id}')" class="text-amber-200/45 hover:text-rose-300 cursor-pointer" title="Hapus">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>`
+        )
+        .join('');
+      refreshIcons();
+    }
+
+    function handleAddFinanceTx(e) {
+      e.preventDefault();
+      const note = document.getElementById('fin-note').value.trim();
+      const amount = parseRupiahInput(document.getElementById('fin-amount').value);
+      const type = document.getElementById('fin-type').value;
+      const account = document.getElementById('fin-account').value;
+
+      if (amount <= 0) {
+        showToast('Masukkan nominal lebih dari 0', 'error');
+        return;
+      }
+
+      state.finance.transactions.push({
+        id: 'tx-' + Date.now(),
+        note,
+        amount,
+        type,
+        account,
+        date: getTodayISO()
+      });
+      if (type === 'in') state.finance[account] += amount;
+      else state.finance[account] -= amount;
+
+      saveState();
+      e.target.reset();
+      renderFinance();
+      showToast('Transaksi berhasil disimpan');
+    }
+
+    function deleteFinanceTx(txId) {
+      const tx = state.finance.transactions.find((t) => t.id === txId);
+      if (!tx) return;
+      if (tx.type === 'in') state.finance[tx.account] -= tx.amount;
+      else state.finance[tx.account] += tx.amount;
+      state.finance.transactions = state.finance.transactions.filter((t) => t.id !== txId);
+      saveState();
+      renderFinance();
+      showToast('Transaksi dihapus & saldo disesuaikan');
+    }
+
+    function openBalanceEditor(target) {
+      document.getElementById('balance-edit-target').value = target;
+      document.getElementById('modal-balance-title').textContent = target === 'bank' ? 'Atur Saldo Bank' : 'Atur Saldo Cash';
+      const val = state.finance[target] || 0;
+      document.getElementById('balance-edit-input').value = Math.abs(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      const modal = document.getElementById('modal-balance');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshIcons();
+    }
+
+    function closeBalanceEditor() {
+      const modal = document.getElementById('modal-balance');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleSaveBalance(e) {
+      e.preventDefault();
+      const target = document.getElementById('balance-edit-target').value;
+      state.finance[target] = parseRupiahInput(document.getElementById('balance-edit-input').value);
+      saveState();
+      closeBalanceEditor();
+      renderFinance();
+      showToast('Saldo berhasil diperbarui');
+    }
+
+    // =====================================================================
+    // 4. MODUL TO-DO LIST (TEMA HIJAU)
+    // =====================================================================
+    function renderTodos() {
+      const doneCount = state.todos.filter((t) => t.done).length;
+      document.getElementById('todo-progress-label').textContent = `${doneCount} dari ${state.todos.length} selesai`;
+
+      const list = document.getElementById('todo-list');
+      if (!state.todos.length) {
+        list.innerHTML = `<p class="text-xs text-emerald-200/55 text-center py-8">Belum ada daftar tugas. Yuk tambah aktivitas!</p>`;
+        return;
+      }
+
+      list.innerHTML = state.todos
+        .map(
+          (todo) => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-black/25 border border-emerald-200/15 hover:border-emerald-200/30 transition">
+          <label class="flex items-center gap-3 flex-1 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              ${todo.done ? 'checked' : ''}
+              onchange="toggleTodo('${todo.id}')"
+              class="w-4 h-4 accent-emerald-500 rounded cursor-pointer"
+            />
+            <span class="text-sm ${todo.done ? 'line-through text-emerald-200/45' : 'text-white'}">${escapeHTML(todo.text)}</span>
+          </label>
+          <button type="button" onclick="deleteTodo('${todo.id}')" class="text-emerald-200/45 hover:text-rose-300 p-1 cursor-pointer" title="Hapus">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>`
+        )
+        .join('');
+      refreshIcons();
+    }
+
+    function handleAddTodo(e) {
+      e.preventDefault();
+      const input = document.getElementById('todo-input');
+      const text = input.value.trim();
+      if (!text) return;
+      state.todos.unshift({ id: 'td-' + Date.now(), text, done: false });
+      input.value = '';
+      saveState();
+      renderTodos();
+      showToast('Tugas ditambahkan');
+    }
+
+    function toggleTodo(id) {
+      state.todos = state.todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
+      saveState();
+      renderTodos();
+    }
+
+    function deleteTodo(id) {
+      state.todos = state.todos.filter((t) => t.id !== id);
+      saveState();
+      renderTodos();
+      showToast('Tugas dihapus');
+    }
+
+    // =====================================================================
+    // 5. MODUL CATATAN / DIARY & KANVAS CORAT-CORET (TEMA UNGU)
+    // =====================================================================
+    let doodleInitialized = false;
+
+    function initDoodleCanvas() {
+      const canvas = document.getElementById('diary-doodle-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(200, Math.floor(rect.width));
+      const h = Math.max(120, Math.floor(rect.height));
+
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        const prevData = canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL() : null;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (prevData) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, w, h);
+          img.src = prevData;
+        }
+      }
+
+      if (doodleInitialized) return;
+      doodleInitialized = true;
+
+      let drawing = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function getCoords(evt) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return { x: clientX - r.left, y: clientY - r.top };
+      }
+
+      function startDraw(evt) {
+        drawing = true;
+        const pt = getCoords(evt);
+        lastX = pt.x;
+        lastY = pt.y;
+      }
+
+      function moveDraw(evt) {
+        if (!drawing) return;
+        if (evt.touches) evt.preventDefault();
+        const pt = getCoords(evt);
+        const ctx = canvas.getContext('2d');
+        ctx.strokeStyle = document.getElementById('doodle-color')?.value || '#D8B4FE';
+        ctx.lineWidth = Number(document.getElementById('doodle-size')?.value) || 3;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+        lastX = pt.x;
+        lastY = pt.y;
+      }
+
+      function stopDraw() {
+        drawing = false;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', stopDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: true });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', stopDraw);
+    }
+
+    function clearDoodleCanvas() {
+      const canvas = document.getElementById('diary-doodle-canvas');
+      if (!canvas) return;
+      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function renderDiary() {
+      if (!document.getElementById('diary-date').value) {
+        document.getElementById('diary-date').value = getTodayISO();
+      }
+      document.getElementById('diary-count').textContent = `${state.diary.length} entri`;
+
+      const list = document.getElementById('diary-list');
+      if (!state.diary.length) {
+        list.innerHTML = `<p class="text-xs text-purple-200/55 text-center py-8">Belum ada catatan diary tersimpan.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.diary
+        .slice()
+        .reverse()
+        .map(
+          (entry) => `
+        <article class="p-4 rounded-2xl bg-black/25 border border-purple-200/15 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-sm sm:text-base font-bold text-white">${escapeHTML(entry.title)}</h4>
+              <span class="text-[11px] text-purple-200/60">${escapeHTML(entry.date)}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="editDiaryEntry('${entry.id}')" class="px-2.5 py-1 rounded-lg bg-purple-500/15 hover:bg-purple-500/30 text-[11px] text-purple-100 cursor-pointer">
+                Edit
+              </button>
+              <button type="button" onclick="deleteDiaryEntry('${entry.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-rose-500/30 text-[11px] text-rose-200 cursor-pointer">
+                Hapus
+              </button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-purple-50/85 whitespace-pre-line leading-relaxed">${escapeHTML(entry.content)}</p>
+        </article>`
+        )
+        .join('');
+      refreshIcons();
+    }
+
+    function handleSaveDiary(e) {
+      e.preventDefault();
+      const editId = document.getElementById('diary-edit-id').value;
+      const payload = {
+        id: editId || 'dr-' + Date.now(),
+        title: document.getElementById('diary-title').value.trim(),
+        date: document.getElementById('diary-date').value,
+        content: document.getElementById('diary-content').value.trim()
+      };
+
+      if (editId) {
+        state.diary = state.diary.map((d) => (d.id === editId ? payload : d));
+        showToast('Catatan diary diperbarui');
+      } else {
+        state.diary.push(payload);
+        showToast('Catatan diary disimpan');
+      }
+
+      saveState();
+      resetDiaryForm();
+      renderDiary();
+    }
+
+    function editDiaryEntry(id) {
+      const entry = state.diary.find((d) => d.id === id);
+      if (!entry) return;
+      document.getElementById('diary-edit-id').value = entry.id;
+      document.getElementById('diary-title').value = entry.title;
+      document.getElementById('diary-date').value = entry.date;
+      document.getElementById('diary-content').value = entry.content;
+      document.getElementById('diary-form-title').innerHTML = `<i data-lucide="pencil" class="w-4 h-4 text-purple-300"></i><span>Edit Catatan</span>`;
+      document.getElementById('btn-diary-cancel-edit').classList.remove('hidden');
+      refreshIcons();
+    }
+
+    function resetDiaryForm() {
+      document.getElementById('diary-edit-id').value = '';
+      document.getElementById('diary-title').value = '';
+      document.getElementById('diary-date').value = getTodayISO();
+      document.getElementById('diary-content').value = '';
+      document.getElementById('diary-form-title').innerHTML = `<i data-lucide="feather" class="w-4 h-4 text-purple-300"></i><span>Tulis Catatan Baru</span>`;
+      document.getElementById('btn-diary-cancel-edit').classList.add('hidden');
+      refreshIcons();
+    }
+
+    function deleteDiaryEntry(id) {
+      state.diary = state.diary.filter((d) => d.id !== id);
+      saveState();
+      renderDiary();
+      showToast('Catatan diary dihapus');
+    }
+
+    // =====================================================================
+    // 6. MODUL turun.story (TEMA ABU-ABU)
+    // =====================================================================
+    function renderTurun() {
+      const tc = state.turunCover;
+      const headerPhoto = document.getElementById('turun-header-photo');
+      headerPhoto.src = tc.src || DEFAULT_TURUN_SVG;
+      headerPhoto.style.transform = `translate(${tc.x}%, ${tc.y}%) scale(${tc.zoom / 100})`;
+      if (!document.getElementById('turun-date').value) {
+        document.getElementById('turun-date').value = getTodayISO();
+      }
+
+      const tbody = document.getElementById('turun-table-body');
+      let runningBalance = 0;
+
+      if (!state.turunLedger.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-300/60">Belum ada data pembukuan turun.story.</td></tr>`;
+        document.getElementById('turun-final-balance').textContent = 'Rp 0';
+        return;
+      }
+
+      tbody.innerHTML = state.turunLedger
+        .map((row) => {
+          runningBalance += row.type === 'in' ? row.amount : -row.amount;
+          return `
+          <tr class="hover:bg-white/5 transition">
+            <td class="py-3 px-4">
+              <div class="text-white font-medium">${escapeHTML(row.note)}</div>
+              <div class="text-[11px] text-slate-300/65">${escapeHTML(row.date || getTodayISO())}</div>
+            </td>
+            <td class="py-3 px-4 text-right font-semibold text-emerald-300 whitespace-nowrap">${row.type === 'in' ? formatRupiah(row.amount) : '-'}</td>
+            <td class="py-3 px-4 text-right font-semibold text-rose-300 whitespace-nowrap">${row.type === 'out' ? formatRupiah(row.amount) : '-'}</td>
+            <td class="py-3 px-4 text-right font-bold text-white whitespace-nowrap">${formatRupiah(runningBalance)}</td>
+            <td class="py-3 px-3 text-center">
+              <button type="button" onclick="deleteTurunRow('${row.id}')" class="text-slate-300/45 hover:text-rose-300 cursor-pointer" title="Hapus baris">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>`;
+        })
+        .join('');
+
+      document.getElementById('turun-final-balance').textContent = formatRupiah(runningBalance);
+      refreshIcons();
+    }
+
+    function handleAddTurunRow(e) {
+      e.preventDefault();
+      const date = document.getElementById('turun-date').value || getTodayISO();
+      const note = document.getElementById('turun-note').value.trim();
+      const type = document.getElementById('turun-type').value;
+      const amount = parseRupiahInput(document.getElementById('turun-amount').value);
+
+      if (amount <= 0) {
+        showToast('Masukkan nominal lebih dari 0', 'error');
+        return;
+      }
+
+      state.turunLedger.push({
+        id: 'tl-' + Date.now(),
+        date,
+        note,
+        type,
+        amount
+      });
+      saveState();
+      document.getElementById('turun-note').value = '';
+      document.getElementById('turun-amount').value = '';
+      renderTurun();
+      showToast('Data pembukuan turun.story ditambahkan');
+    }
+
+    function deleteTurunRow(rowId) {
+      state.turunLedger = state.turunLedger.filter((r) => r.id !== rowId);
+      saveState();
+      renderTurun();
+      showToast('Baris pembukuan dihapus');
+    }
+
+    // =====================================================================
+    // 7. MODUL TRIP KARIMUN JAWA (TEMA TEAL/CYAN)
+    // =====================================================================
+    function renderKarimun() {
+      const kc = state.karimunCover;
+      const headerPhoto = document.getElementById('karimun-header-photo');
+      headerPhoto.src = kc.src || DEFAULT_KARIMUN_SVG;
+      headerPhoto.style.transform = `translate(${kc.x}%, ${kc.y}%) scale(${kc.zoom / 100})`;
+
+      const dateInput = document.getElementById('karimun-date');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = getTodayISO();
+      }
+
+      // Isi dropdown anggota jika belum terisi
+      const selectEl = document.getElementById('karimun-member-select');
+      if (selectEl) {
+        const currentVal = selectEl.value;
+        selectEl.innerHTML = state.karimunMembers
+          .map((m) => `<option value="${escapeHTML(m.id)}">${escapeHTML(m.name)}</option>`)
+          .join('');
+        if (currentVal && state.karimunMembers.some((m) => m.id === currentVal)) {
+          selectEl.value = currentVal;
+        }
+      }
+
+      // Hitung & tampilkan total kas terkumpul (tanpa pengeluaran)
+      const totalKas = state.karimunDeposits.reduce((acc, d) => acc + d.amount, 0);
+      document.getElementById('karimun-total-display').textContent = formatRupiah(totalKas);
+
+      // Render 7 kartu profil anggota (ringkas tanpa daftar riwayat memanjang)
+      const grid = document.getElementById('karimun-members-grid');
+      grid.innerHTML = state.karimunMembers
+        .map((member) => {
+          const deposits = state.karimunDeposits.filter((d) => d.memberId === member.id);
+          const memberTotal = deposits.reduce((sum, d) => sum + d.amount, 0);
+          const initial = member.name.charAt(0).toUpperCase();
+
+          const photoHtml = member.photo
+            ? `<img src="${member.photo}" alt="${escapeHTML(member.name)}" class="w-full h-full object-cover" />`
+            : `<span class="text-lg font-bold text-teal-100">${escapeHTML(initial)}</span>`;
+
+          return `
+            <div class="glass-card-teal rounded-3xl p-4 flex flex-col gap-3">
+              <div class="flex items-center gap-3.5">
+                <!-- Kotak Foto Kecil (56x56px rounded-xl) -->
+                <button
+                  type="button"
+                  onclick="triggerMemberPhotoUpload('${member.id}')"
+                  class="relative w-14 h-14 rounded-xl overflow-hidden bg-gradient-to-br from-teal-700/80 to-cyan-950 border border-teal-300/35 shrink-0 flex items-center justify-center group cursor-pointer"
+                  title="Klik untuk upload foto ${escapeHTML(member.name)}"
+                >
+                  ${photoHtml}
+                  <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                    <i data-lucide="camera" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <div class="absolute bottom-0.5 right-0.5 w-4 h-4 rounded-md bg-cyan-950/90 border border-teal-300/30 flex items-center justify-center">
+                    <i data-lucide="camera" class="w-2.5 h-2.5 text-teal-200"></i>
+                  </div>
+                </button>
+
+                <div class="min-w-0 flex-1">
+                  <h4 class="text-base font-bold text-white truncate">${escapeHTML(member.name)}</h4>
+                  <span class="block text-[10px] uppercase tracking-wider text-teal-200/70">Total Pemasukan</span>
+                  <p class="text-sm sm:text-base font-bold text-teal-200">${formatRupiah(memberTotal)}</p>
+                </div>
+              </div>
+
+              <!-- Tombol Rekap Pemasukan (buka modal agar kartu tetap ringkas) -->
+              <button
+                type="button"
+                onclick="openKarimunRecap('${member.id}')"
+                class="w-full py-2 px-3 rounded-xl bg-teal-500/15 hover:bg-teal-500/30 border border-teal-300/25 text-xs font-semibold text-teal-100 flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <i data-lucide="receipt-text" class="w-3.5 h-3.5"></i>
+                <span>Lihat Rekap (${deposits.length})</span>
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+
+      refreshIcons();
+    }
+
+    function openKarimunRecap(memberId) {
+      activeKarimunRecapMemberId = memberId;
+      renderKarimunRecapModal();
+      const modal = document.getElementById('modal-karimun-recap');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshIcons();
+    }
+
+    function closeKarimunRecap() {
+      activeKarimunRecapMemberId = '';
+      const modal = document.getElementById('modal-karimun-recap');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderKarimunRecapModal() {
+      const member = state.karimunMembers.find((m) => m.id === activeKarimunRecapMemberId);
+      if (!member) return;
+
+      const deposits = state.karimunDeposits
+        .filter((d) => d.memberId === member.id)
+        .slice()
+        .reverse();
+      const memberTotal = deposits.reduce((sum, d) => sum + d.amount, 0);
+      const initial = member.name.charAt(0).toUpperCase();
+
+      const photoContainer = document.getElementById('karimun-recap-photo');
+      photoContainer.innerHTML = member.photo
+        ? `<img src="${member.photo}" alt="${escapeHTML(member.name)}" class="w-full h-full object-cover" />`
+        : `<span class="text-base font-bold text-teal-100">${escapeHTML(initial)}</span>`;
+
+      document.getElementById('karimun-recap-name').textContent = member.name;
+      document.getElementById('karimun-recap-total').textContent = formatRupiah(memberTotal);
+
+      const listEl = document.getElementById('karimun-recap-list');
+      if (!deposits.length) {
+        listEl.innerHTML = `<p class="text-xs text-teal-100/50 italic py-8 text-center">Belum ada setoran tercatat untuk ${escapeHTML(member.name)}.</p>`;
+      } else {
+        listEl.innerHTML = deposits
+          .map(
+            (dep) => `
+          <div class="flex items-center justify-between gap-3 py-2.5 px-3 rounded-2xl bg-black/25 border border-teal-300/15 text-xs">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-teal-200">+${formatRupiah(dep.amount)}</div>
+              <div class="text-[11px] text-teal-100/70 truncate mt-0.5">${escapeHTML(dep.date)}${dep.note ? ' • ' + escapeHTML(dep.note) : ''}</div>
+            </div>
+            <button
+              type="button"
+              onclick="deleteKarimunDeposit('${dep.id}')"
+              class="text-teal-200/50 hover:text-rose-300 p-1.5 rounded-lg hover:bg-white/10 transition cursor-pointer shrink-0"
+              title="Hapus setoran"
+            >
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>`
+          )
+          .join('');
+      }
+      refreshIcons();
+    }
+
+    function handleAddKarimunDeposit(e) {
+      e.preventDefault();
+      const memberId = document.getElementById('karimun-member-select').value;
+      const amount = parseRupiahInput(document.getElementById('karimun-amount').value);
+      const date = document.getElementById('karimun-date').value || getTodayISO();
+      const note = document.getElementById('karimun-note').value.trim();
+
+      if (amount <= 0) {
+        showToast('Masukkan nominal lebih dari 0', 'error');
+        return;
+      }
+
+      const member = state.karimunMembers.find((m) => m.id === memberId);
+      state.karimunDeposits.push({
+        id: 'kd-' + Date.now(),
+        memberId,
+        amount,
+        date,
+        note
+      });
+      saveState();
+      document.getElementById('karimun-amount').value = '';
+      document.getElementById('karimun-note').value = '';
+      renderKarimun();
+      showToast(`Kas ${member ? member.name : ''} +${formatRupiah(amount)} ditambahkan`);
+    }
+
+    function deleteKarimunDeposit(depositId) {
+      state.karimunDeposits = state.karimunDeposits.filter((d) => d.id !== depositId);
+      saveState();
+      renderKarimun();
+      if (activeKarimunRecapMemberId) {
+        renderKarimunRecapModal();
+      }
+      showToast('Setoran dihapus & total kas diperbarui');
+    }
+
+    function triggerMemberPhotoUpload(memberId) {
+      activeMemberPhotoId = memberId;
+      document.getElementById('karimun-member-photo-input').click();
+    }
+
+    function handleMemberPhotoSelected(e) {
+      const file = e.target.files?.[0];
+      if (!file || !activeMemberPhotoId) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.karimunMembers = state.karimunMembers.map((m) =>
+          m.id === activeMemberPhotoId ? { ...m, photo: ev.target.result } : m
+        );
+        saveState();
+        renderKarimun();
+        showToast('Foto anggota diperbarui');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    // =====================================================================
+    // INISIALISASI SAAT HALAMAN DIMUAT
+    // =====================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDashboard();
+      updateSidebarActiveState('dashboard');
+      initSidebarSwipe();
+      refreshIcons();
+    });
+
+    window.addEventListener('resize', () => {
+      const diarySec = document.getElementById('view-diary');
+      if (diarySec && !diarySec.classList.contains('hidden')) {
+        initDoodleCanvas();
+      }
+    });
+  </script>
+</body>
+</html>
